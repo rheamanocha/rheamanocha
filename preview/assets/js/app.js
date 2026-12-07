@@ -235,7 +235,7 @@ async function renderCase(slug, my) {
     <div class="cs-cover">${cover(cs, true)}</div>`;
   app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
-    ${cs.catchup ? `<div class="catchup"><button type="button" class="catch-btn" aria-expanded="false">&#10022; Catch me up</button><div class="catch-card" hidden><ul>${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div></div>` : ''}
+    ${cs.catchup ? `<div class="agent"><div class="agent-card" id="agent-card" role="dialog" aria-label="Case study summary" hidden><p class="agent-hi">Here’s the short version:</p><div class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></div><ul aria-live="polite">${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div><button type="button" class="agent-btn" aria-expanded="false" aria-controls="agent-card"><span aria-hidden="true">&#10022;</span> <b>Catch me up</b></button></div>` : ''}
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
   app().querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: 'smooth' })));
@@ -324,16 +324,21 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-// "Catch me up": swap the full case study for a three-line summary
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.catch-btn');
+// "Catch me up": a little corner agent that summarizes the case study
+const setAgent = open => {
+  const btn = document.querySelector('.agent-btn');
   if (!btn) return;
-  const open = btn.getAttribute('aria-expanded') !== 'true';
   btn.setAttribute('aria-expanded', open);
-  btn.innerHTML = open ? 'Show the full story' : '&#10022; Catch me up';
-  btn.nextElementSibling.hidden = !open;
-  btn.closest('.wrap').querySelector('.cs-body').classList.toggle('folded', open);
+  btn.querySelector('b').textContent = open ? 'Close' : 'Catch me up';
+  const card = document.getElementById('agent-card');
+  card.hidden = !open;
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.agent-btn');
+  if (btn) setAgent(btn.getAttribute('aria-expanded') !== 'true');
+  else if (!e.target.closest('.agent')) setAgent(false);
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setAgent(false); });
 
 // photo flip
 document.addEventListener('click', e => {

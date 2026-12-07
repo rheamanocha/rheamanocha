@@ -346,11 +346,14 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .squig path{fill:none;stroke:var(--cobalt);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:squig 1.1s .5s ease both}
 .squig path{vector-effect:none;stroke-width:3}
 @keyframes squig{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-/* catch me up */
-.catchup{margin:8px 0 28px}.catch-btn{font:600 16px var(--body);color:#fff;background:var(--cobalt);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.catch-btn:active{transform:scale(.93)}
-.catch-card{margin-top:14px;background:var(--tint-blue);border-radius:20px;padding:8px 24px;max-width:720px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}.catch-card li{margin:10px 0}
-@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
-.cs-body.folded .toc,.cs-body.folded>div>:not(.next){display:none}
+/* catch me up: corner agent */
+.agent{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.agent-btn{font:600 15px var(--body);color:#fff;background:var(--cobalt);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 8px 24px rgba(11,27,63,.25);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.agent-btn:active{transform:scale(.92)}.agent-btn span{display:inline-block;color:var(--sun);animation:twinkle 3s ease-in-out infinite}.agent-btn b{font-weight:600}
+.agent-card{width:min(340px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:#fff;border:1.5px solid var(--ink);border-radius:22px 22px 6px 22px;box-shadow:6px 6px 0 var(--cobalt);padding:16px 20px;font-size:15px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.agent-hi{margin:0;font-weight:700}.agent-card ul{padding-left:18px;margin:10px 0 0}.agent-card li{margin:8px 0;opacity:0;animation:rise .35s ease forwards;animation-delay:.8s}.agent-card li:nth-child(2){animation-delay:1s}.agent-card li:nth-child(3){animation-delay:1.2s}
+.agent-dots{display:flex;gap:5px;height:0;animation:gone 0s .75s forwards}.agent-dots i{width:7px;height:7px;margin-top:10px;border-radius:50%;background:var(--cobalt);animation:hop .5s ease-in-out infinite alternate}.agent-dots i:nth-child(2){animation-delay:.15s}.agent-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1}}@keyframes gone{to{visibility:hidden}}@keyframes hop{to{transform:translateY(-5px)}}@keyframes twinkle{50%{transform:rotate(90deg) scale(1.25)}}
 /* photo flip */
 .flip{border:0;padding:0;background:none;cursor:pointer;position:relative;perspective:900px;overflow:visible;width:100%}
 .flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
@@ -361,4 +364,4 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 /* copy email */
 .copy{font:600 13px var(--body);margin-left:6px;border:1.5px solid currentColor;background:none;color:inherit;border-radius:999px;padding:4px 12px;cursor:pointer}
 .confetti{position:fixed;width:8px;height:12px;border-radius:2px;z-index:60;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.squig path,.catch-card{animation:none}.flip-in{transition:none}}
+@media(prefers-reduced-motion:reduce){.squig path,.agent-card,.agent-btn span,.agent-dots i{animation:none}.agent-card li{animation:none;opacity:1}.agent-dots{display:none}.flip-in{transition:none}}
