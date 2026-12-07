@@ -195,7 +195,7 @@ async function renderCase(slug, my) {
   if (my !== runId) return;
   if (!cs) { app().innerHTML = missing; return; }
   document.title = `${cs.title} | ${site.name}`;
-  const meta = [['Company', cs.company], ['Role', cs.role], ['Timeline', cs.timeline], ['Team', cs.team]].filter(m => m[1]);
+  const meta = [['Company', cs.company], ['Role', cs.role], ['Audience', cs.audience], ['Timeline', cs.timeline], ['Team', cs.team]].filter(m => m[1]);
   const secs = cs.sections || [];
   const body = secs.map((s, i) => {
     const tag = s.level === 3 ? 'h3' : 'h2';
