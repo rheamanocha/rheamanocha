@@ -327,3 +327,5 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .swap-panel{margin:14px 0 0}.swap-panel img{display:block;width:100%;border-radius:14px}
 .tl .swap-panel{border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:130px}.tl h4{margin:0 0 8px;font-size:19px}.tl p{margin:0}
 .swap-panel[hidden]{display:none}
+.bt-wide:has(img[src$="word-wide.jpg"]){padding:24px 24px 0 0;overflow:hidden}
+.bt-wide img[src$="word-wide.jpg"]{object-position:100% 0;border-radius:0 14px 0 0;box-shadow:0 0 36px rgba(14,27,61,.30),0 4px 12px rgba(14,27,61,.18)}
