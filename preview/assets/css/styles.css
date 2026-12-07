@@ -320,3 +320,10 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .stack{display:grid;min-width:0}.stack>*{grid-area:1/1}.ghost{visibility:hidden}.ghost a{pointer-events:none}
 .bt-shot:has(img[src$=".svg"]){background:#F2F2F2}
 @media(max-width:760px){.bento{grid-template-rows:auto 200px minmax(160px,auto)}.bt-stat{padding:22px 20px}}
+/* toggles and staged timelines */
+.swap{margin:18px 0}.swap-tabs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;background:var(--tint-blue);padding:6px;border-radius:999px}
+.swap-tabs button{font:600 15px var(--body);color:var(--ink);background:none;border:0;border-radius:999px;padding:10px 8px;cursor:pointer}
+.swap-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.swap-panel{margin:14px 0 0}.swap-panel img{display:block;width:100%;border-radius:14px}
+.tl .swap-panel{border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:130px}.tl h4{margin:0 0 8px;font-size:19px}.tl p{margin:0}
+.swap-panel[hidden]{display:none}
