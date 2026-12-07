@@ -88,9 +88,9 @@ async function renderHome(my) {
     <div class="reveal-hero"><h1>${esc(lens.headline || h.headline)}</h1><p class="lede">${md(lens.intro || h.intro)}</p>
     </div>
     <div class="grid-bg"><div class="ask">
-      <div class="ask-in"><span class="sp" aria-hidden="true"></span><span id="ask-text"></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="ask-in"><span class="sp" aria-hidden="true"></span><span class="stack">${prompts.map(p => `<span class="ghost" aria-hidden="true">${esc(p.prompt)}<span class="caret"></span></span>`).join('')}<span><span id="ask-text"></span><span class="caret" aria-hidden="true"></span></span></span></div>
       <div class="ask-out" id="ask-out" aria-live="polite"></div></div>
-      <p class="demo-note"><span id="ask-rel"></span> Illustrative, not real product UI.</p></div>
+      <p class="demo-note stack">${prompts.map(p => `<span class="ghost" aria-hidden="true">Related: <a>${esc(p.related || 'Read the case study')}</a>.</span>`).join('')}<span id="ask-rel"></span></p></div>
   </div></section>`;
   const sections = {
     work: `<section class="section" id="work"><div class="wrap">
