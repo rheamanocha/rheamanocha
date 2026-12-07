@@ -7,17 +7,72 @@
   "timeline": "May 2025 to present",
   "team": "Office Shared Experiences",
   "status": "Shipped",
-  "tags": ["Word", "Copilot", "Enterprise"],
-  "cover": { "kind": "catchup", "image": "assets/img/catchup/home-art.svg", "alt": "Illustration of a document with highlighted changes and a catch-up summary" },
+  "tags": [
+    "Word",
+    "Copilot",
+    "Enterprise"
+  ],
+  "cover": {
+    "kind": "catchup",
+    "image": "assets/img/catchup/home-art.svg",
+    "alt": "Illustration of a document with highlighted changes and a catch-up summary"
+  },
   "draft": true,
   "sections": [
-    { "type": "linkedin", "heading": "Launch video", "src": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508896584072482818", "title": "LinkedIn post with the Catch Up marketing video" },
-    { "type": "text", "heading": "The problem", "body": "[Two or three sentences: who was struggling, with what, and why it mattered. Include what people did before this existed.]" },
-    { "type": "bullets", "heading": "My role", "items": ["[What you owned from start to finish]", "[Who you partnered with]", "[Decisions you drove]"] },
-    { "type": "text", "heading": "Process", "body": "[How you learned about the problem: research, data, prototypes, critiques. Name one thing that changed your mind.]" },
-    { "type": "image", "heading": "Key screens", "image": "", "caption": "[Describe what the reader should notice]" },
-    { "type": "text", "heading": "The solution", "body": "[What shipped, and the two or three design decisions that mattered most. Explain the why.]" },
-    { "type": "metrics", "heading": "Impact", "metrics": [{ "value": "[Number]", "label": "[What it measures]" }, { "value": "[Number]", "label": "[What it measures]" }] },
-    { "type": "text", "heading": "What I learned", "body": "[One honest takeaway about designing AI for a document tool used at scale.]" }
+    {
+      "type": "text",
+      "heading": "The problem",
+      "body": "Ever open a document and wonder, “What changed since I was last here?” It happens all the time: reviewing a draft, jumping back into a project, or preparing for a discussion. Piecing together edits and comments can take more time than anyone would like."
+    },
+    {
+      "type": "text",
+      "heading": "The solution",
+      "body": "With Copilot in Word, you can get a concise summary of what changed and jump right back into the work, instead of scrolling through revisions and comments. The goal is simple: less busywork, and more time for what matters."
+    },
+    {
+      "type": "linkedin",
+      "heading": "Launch video",
+      "src": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508896584072482818",
+      "title": "LinkedIn post with the Catch Up marketing video"
+    },
+    {
+      "type": "bullets",
+      "heading": "My role",
+      "items": [
+        "[What you owned from start to finish]",
+        "[Who you partnered with]",
+        "[Decisions you drove]"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Process",
+      "body": "[How you learned about the problem: research, data, prototypes, critiques. Name one thing that changed your mind.]"
+    },
+    {
+      "type": "image",
+      "heading": "Key screens",
+      "image": "",
+      "caption": "[Describe what the reader should notice]"
+    },
+    {
+      "type": "metrics",
+      "heading": "Impact",
+      "metrics": [
+        {
+          "value": "[Number]",
+          "label": "[What it measures]"
+        },
+        {
+          "value": "[Number]",
+          "label": "[What it measures]"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What I learned",
+      "body": "[One honest takeaway about designing AI for a document tool used at scale.]"
+    }
   ]
 }
