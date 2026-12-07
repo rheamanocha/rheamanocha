@@ -37,7 +37,7 @@ function renderHeader(route) {
   const item = (t, h, cls = '', cur = false) => `<a class="${cls}" href="${h}"${cur ? ' aria-current="page"' : ''}>${t}</a>`;
   const home = activeLens ? `#for-${activeLens}` : '#home';
   $('#header').innerHTML = `<div class="wrap bar"><a class="brand" href="${home}">${esc(site.name)}</a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="sq" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7q3-3 6 0t6 0t6 0"/><path d="M4 13q3-3 6 0t6 0t6 0"/><path d="M4 19q3-3 6 0t6 0t6 0"/></svg><svg class="x" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19"/></svg></button>
     <nav class="nav" id="menu" aria-label="Main">${item('Work', '#work')}${item('Lab', '#lab', 'hide-s')}${item('About', '#about', '', route === 'about')}
     ${L.linkedin ? `<a class="hide-s" href="${esc(L.linkedin)}" rel="noopener">LinkedIn</a>` : ''}
     ${L.resume ? `<a class="pill" href="${esc(L.resume)}">Resume</a>` : ''}</nav></div>`;
