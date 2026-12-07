@@ -274,3 +274,6 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 
 .li-embed{margin:0}
 .li-embed iframe{display:block;width:100%;max-width:504px;height:842px;margin:0 auto;border:1px solid var(--line);border-radius:12px}
+.gallery.wide{grid-template-columns:1fr;gap:24px}
+.gallery.wide img{width:100%;max-width:none;border-radius:12px}
+.cs-cover .cover.k-keynote{aspect-ratio:16/9}
