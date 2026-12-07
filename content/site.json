@@ -4,7 +4,7 @@
   "links": {
     "linkedin": "https://www.linkedin.com/in/rheamanocha",
     "resume": "assets/resume.pdf",
-    "email": ""
+    "email": "rheamanocha5@gmail.com"
   },
   "hero": {
     "headline": "I design how people and AI get work done together.",
@@ -225,7 +225,7 @@
   "about": {
     "headline": "I like making complicated software feel obvious.",
     "intro": "I'm a Product Designer at Microsoft on Office Shared Experiences, where I work on Catch Up in Word and Copilot. Before that, I worked on AI experiences and automation, and on Microsoft Stream.\n\nI studied at Purdue and co-founded benefit.design, a nonprofit that connects student volunteer designers with nonprofits that need design help.\n\nThese days, a lot of my thinking happens in code. I prototype with Claude to test ideas quickly, and I bring that speed back into design work.",
-    "photo": "",
+    "photo": "assets/img/about/headshot.jpg",
     "how": [
       {
         "title": "Grounded in research",

@@ -163,10 +163,27 @@
       "caption": "An option we explored: Catch Up as a lightweight flyout, with filters for contributors, edits, mentions, and comments."
     },
     {
-      "type": "text",
+      "type": "timeline",
       "heading": "Staging the value",
-      "body": "We shipped in stages (“crawl, walk, run”): simple change summaries first, then comments and mentions, then more surfaces.",
-      "level": 3
+      "level": 3,
+      "body": "We shipped in stages: crawl, walk, run.",
+      "stages": [
+        {
+          "label": "Crawl",
+          "title": "Change summaries",
+          "text": "Simple summaries of what changed."
+        },
+        {
+          "label": "Walk",
+          "title": "Comments and mentions",
+          "text": "Bring in the conversations and the places people need you."
+        },
+        {
+          "label": "Run",
+          "title": "More surfaces",
+          "text": "Extend catch-up beyond the first surface."
+        }
+      ]
     },
     {
       "type": "text",

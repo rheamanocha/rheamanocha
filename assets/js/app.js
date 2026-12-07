@@ -175,7 +175,7 @@ function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
   <div class="wrap about-hero reveal-hero">
-    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}</div>
+    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a></p>` : ''}</div>
     <div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>
   </div>
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
@@ -210,6 +210,8 @@ async function renderCase(slug, my) {
     else if (s.type === 'prototype') b = `<figure class="proto"><iframe src="${esc(s.src)}" title="${esc(s.title)}" loading="lazy"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'table') b = `<table class="cs-table"><thead><tr>${s.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((x, k) => `<td data-label="${esc(s.columns[k])}">${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     else if (s.type === 'studies') b = `<div class="studies">${s.items.map(x => `<div class="study"><div class="study-top"><b>${esc(x.value)}</b><span>${esc(x.study)}</span></div><div><h4>What I learned</h4><p>${md(x.learned)}</p></div><div class="study-impact"><h4>Impact</h4><p>${md(x.impact)}</p></div></div>`).join('')}</div>`;
+    else if (s.type === 'timeline') b = `${s.body ? paras(s.body) : ''}<div class="swap tl"><div class="swap-tabs" style="--n:${s.stages.length}">${s.stages.map((x, k) => `<button type="button" aria-pressed="${!k}" data-swap="${k}">${esc(x.label)}</button>`).join('')}</div>${s.stages.map((x, k) => `<div class="swap-panel"${k ? ' hidden' : ''}><h4>${esc(x.title)}</h4><p>${md(x.text)}</p>${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.alt || x.title)}">` : ''}</div>`).join('')}</div>`;
+    else if (s.type === 'toggle') b = `${s.body ? paras(s.body) : ''}<div class="swap"><div class="swap-tabs" style="--n:${s.views.length}">${s.views.map((x, k) => `<button type="button" aria-pressed="${!k}" data-swap="${k}">${esc(x.label)}</button>`).join('')}</div>${s.views.map((x, k) => `<figure class="swap-panel"${k ? ' hidden' : ''}><img src="${esc(x.image)}" alt="${esc(x.alt || x.label)}">${x.notes ? `<ol>${x.notes.map(n => `<li>${md(n)}</li>`).join('')}</ol>` : ''}</figure>`).join('')}</div>`;
     else if (s.type === 'quote') b = `<blockquote>${esc(s.quote)}${s.attribution ? `<cite>${esc(s.attribution)}</cite>` : ''}</blockquote>`;
     else b = paras(s.body);
     return `<section class="cs-sec" id="s${i}">${head}${b}</section>`;
@@ -297,3 +299,12 @@ function initCarousel() {
     }, 140);
   }, { passive: true });
 }
+
+// before/after toggles and staged timelines
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-swap]');
+  if (!btn) return;
+  const box = btn.closest('.swap');
+  box.querySelectorAll('[data-swap]').forEach(x => x.setAttribute('aria-pressed', x === btn));
+  box.querySelectorAll('.swap-panel').forEach((x, k) => { x.hidden = k !== +btn.dataset.swap; });
+});
