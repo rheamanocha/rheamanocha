@@ -271,3 +271,6 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .cs-sec .study p{margin:0}
 .study-impact{background:var(--tint-blue);border-radius:12px;padding:12px}
 @media(max-width:760px){.studies{grid-template-columns:1fr}.study{grid-row:auto;grid-template-rows:none}}
+
+.li-embed{margin:0}
+.li-embed iframe{display:block;width:100%;max-width:504px;height:842px;margin:0 auto;border:1px solid var(--line);border-radius:12px}
