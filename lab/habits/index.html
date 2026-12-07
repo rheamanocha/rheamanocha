@@ -63,31 +63,22 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 <script>
 (function(){
 var H=[
-{id:'brush',cat:'Health',name:'Brush teeth',cad:'d',goal:2,step:1,unit:'×',note:'Twice daily'},
-{id:'floss',cat:'Health',name:'Floss',cad:'d',check:1},
-{id:'sunscreen',cat:'Health',name:'Sunscreen',cad:'d',check:1},
-{id:'sleep',cat:'Health',name:'Sleep',cad:'d',goal:7,step:.5,unit:'h',note:'Goal 7+ hours'},
-{id:'journal',cat:'Health',name:'Journal',cad:'w',goal:1,step:1,unit:'×',note:'At least once a week'},
+{id:'stretch',cat:'Health',name:'Morning stretch',cad:'d',check:1},
+{id:'sleep',cat:'Health',name:'Sleep',cad:'d',goal:8,step:.5,unit:'h',note:'Goal 8 hours'},
+{id:'journal',cat:'Health',name:'Journal',cad:'w',goal:1,step:1,unit:'×',note:'Once a week'},
 
-{id:'vitamins',cat:'Nutrition',name:'Take vitamins',cad:'d',check:1},
-{id:'water',cat:'Nutrition',name:'Water',cad:'d',goal:60,step:8,unit:'oz',note:'Goal 60–80 oz'},
-{id:'protein',cat:'Nutrition',name:'Protein',cad:'d',goal:100,step:10,unit:'g',note:'Goal 100–115 g'},
-{id:'meals',cat:'Nutrition',name:'Track meals in Nourish',cad:'d',check:1},
-{id:'alcohol',cat:'Nutrition',name:'No alcohol',cad:'d',check:1},
-{id:'fiber',cat:'Nutrition',name:'30g fiber',cad:'d',check:1},
-{id:'fruit',cat:'Nutrition',name:'Eat fruit',cad:'d',check:1},
-{id:'coffee',cat:'Nutrition',name:'No coffee before breakfast',cad:'d',check:1},
+{id:'water',cat:'Nutrition',name:'Water',cad:'d',goal:8,step:1,unit:'cups',note:'Goal 8 cups'},
+{id:'fruit',cat:'Nutrition',name:'Eat fruits and veggies',cad:'d',check:1},
+{id:'cook',cat:'Nutrition',name:'Cook at home',cad:'d',check:1},
 
 {id:'steps',cat:'Exercise',name:'Steps',cad:'d',goal:8000,step:1000,unit:'steps',note:'Goal 8,000+'},
-{id:'cardio',cat:'Exercise',name:'Cardio',cad:'w',goal:3,step:1,unit:'×',note:'3 sessions a week',},
-{id:'strength',cat:'Exercise',name:'Strength training',cad:'w',goal:2,step:1,unit:'×',note:'Goal 2–3 a week',max:3,},
-{id:'recovery',cat:'Exercise',name:'Recovery',cad:'w',goal:2,step:1,unit:'×',note:'Yoga, sauna · goal 2–3 a week',max:3,},
-
+{id:'cardio',cat:'Exercise',name:'Cardio',cad:'w',goal:3,step:1,unit:'×',note:'3 sessions a week'},
+{id:'strength',cat:'Exercise',name:'Strength training',cad:'w',goal:2,step:1,unit:'×',note:'2 sessions a week'},
+{id:'recovery',cat:'Exercise',name:'Rest and recovery',cad:'w',goal:1,step:1,unit:'×',note:'Once a week'},
 
 {id:'hobby',cat:'Creative',name:'Creative hobby',cad:'w',goal:2,step:.5,unit:'h',note:'2 hours a week'},
-{id:'spanish',cat:'Creative',name:'Spanish · 15 min',cad:'d',check:1},
-{id:'reading',cat:'Creative',name:'Reading',cad:'d',goal:20,step:5,unit:'min',note:'Goal 20+ minutes'},
-{id:'books',cat:'Creative',name:'Books read',cad:'y',goal:12,step:1,unit:'',note:'12 a year · via StoryGraph'}
+{id:'reading',cat:'Creative',name:'Reading',cad:'d',goal:20,step:5,unit:'min',note:'Goal 20 minutes'},
+{id:'books',cat:'Creative',name:'Books read',cad:'y',goal:12,step:1,unit:'',note:'12 a year'}
 ];
 var CATS=['Health','Nutrition','Exercise','Creative'];
 var CADLBL={d:'today',w:'this week',m:'this month',y:'this year'};
@@ -121,7 +112,7 @@ function enqueue(op){
  chain=chain.then(op).then(function(){if(status==='saving'){status='saved';paintStatus()}}).catch(function(){status='error';paintStatus()})}
 function paintStatus(){var el=document.getElementById('st');if(el)el.textContent=statusText()}
 function statusText(){return '';return status==='saved'?'Saved':status==='saving'?'Saving…':status==='error'?'Couldn’t save — check your connection':status==='slow'?'Loading is taking a while…':status==='loading'?'Loading…':''}
-function saveLocal(){try{localStorage.setItem('habits-demo',JSON.stringify(state.log))}catch(e){}}
+function saveLocal(){try{localStorage.setItem('habits-demo-v2',JSON.stringify(state.log))}catch(e){}}
 function sample(){
  var log={},seedv=7;function r(){seedv=(seedv*9301+49297)%233280;return seedv/233280}
  for(var k=1;k<=34;k++){var d=addDays(todayStr,-k),day={};
@@ -137,7 +128,7 @@ function sample(){
   log[d]=day}
  return log}
 async function init(){
- var saved=null;try{saved=JSON.parse(localStorage.getItem('habits-demo')||'null')}catch(e){}
+ var saved=null;try{saved=JSON.parse(localStorage.getItem('habits-demo-v2')||'null')}catch(e){}
  state.log=saved||sample();status='demo';loaded=true;render()}
 
 function change(id,delta){
