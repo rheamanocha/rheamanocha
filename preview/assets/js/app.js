@@ -163,6 +163,7 @@ async function renderCase(slug, my) {
     else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'button') b = `${s.body ? paras(s.body) : ''}<p><a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Open')} <span aria-hidden="true">&#8599;</span></a></p>`;
     else if (s.type === 'embed') b = `<figure class="embed"><iframe src="${esc(s.src)}" title="${esc(s.title || s.heading || 'Embedded document')}" loading="lazy" allow="fullscreen"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}${s.link ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the full PDF</a>` : ''}</figcaption>` : ''}</figure>`;
+    else if (s.type === 'prototype') b = `<figure class="proto"><iframe src="${esc(s.src)}" title="${esc(s.title)}" loading="lazy"></iframe><figcaption>${esc(s.caption || '')} <a href="${esc(s.src)}" target="_blank" rel="noopener">Open full screen</a></figcaption></figure>`;
     else if (s.type === 'quote') b = `<blockquote>${esc(s.quote)}${s.attribution ? `<cite>${esc(s.attribution)}</cite>` : ''}</blockquote>`;
     else b = paras(s.body);
     return `<section class="cs-sec" id="s${i}">${head}${b}</section>`;
