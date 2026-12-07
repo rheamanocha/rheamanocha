@@ -8,7 +8,7 @@
   "team": "Office Shared Experiences",
   "status": "Shipped",
   "tags": ["Word", "Copilot", "Enterprise"],
-  "cover": { "kind": "document", "image": "", "alt": "" },
+  "cover": { "kind": "catchup", "image": "assets/img/catchup/home-art.svg", "alt": "Illustration of a document with highlighted changes and a catch-up summary" },
   "draft": true,
   "sections": [
     { "type": "text", "heading": "The problem", "body": "[Two or three sentences: who was struggling, with what, and why it mattered. Include what people did before this existed.]" },

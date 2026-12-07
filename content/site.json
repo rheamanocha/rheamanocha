@@ -13,36 +13,27 @@
     "prompts": [
       {
         "prompt": "Catch me up on this document",
-        "title": "While you were away",
-        "lines": [
-          "3 sections changed",
-          "2 comments mention you",
-          "1 decision is waiting on you"
-        ],
+        "image": "assets/img/catchup/home-art.svg",
         "slug": "catch-up-in-word",
         "related": "Catch Up in Word"
       },
       {
         "prompt": "Record my screen and share it",
-        "title": "Recording saved",
-        "lines": [
-          "Captured in one click",
-          "Transcript added",
-          "Link copied for your team"
-        ],
+        "image": "assets/img/stream/home-art.svg",
         "slug": "stream-screen-recording",
         "related": "Screen recording in M365"
       },
       {
-        "prompt": "Handle the follow-ups from this meeting",
-        "title": "Working on it",
-        "lines": [
-          "Read the notes",
-          "Drafted 3 follow-up messages",
-          "Waiting for your review"
-        ],
+        "prompt": "Collect updates from my team by Friday",
+        "image": "assets/img/gather/home-art.svg",
         "slug": "gather-agent",
-        "related": "Copilot Actions"
+        "related": "Gather"
+      },
+      {
+        "prompt": "Help me prepare for my appointment",
+        "image": "assets/img/health/home-art.svg",
+        "slug": "health-navigation",
+        "related": "Women's health guidebook"
       }
     ]
   },

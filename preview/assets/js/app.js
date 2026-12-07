@@ -58,11 +58,12 @@ function heroDemo(prompts, my) {
   const input = $('#ask-text'), out = $('#ask-out'), rel = $('#ask-rel');
   if (!input || !prompts?.length) return;
   const show = p => {
-    out.innerHTML = `<div class="res-title">${esc(p.title)}</div>` + (p.lines || []).map(l => `<div class="res-line"><i></i>${esc(l)}</div>`).join('');
+    out.innerHTML = `<img src="${esc(p.image)}" alt="Illustration for ${esc(p.related)}" width="800" height="600">`;
     rel.innerHTML = p.slug ? `Related: <a href="${csLink(p.slug)}">${esc(p.related || 'Read the case study')}</a>.` : '';
     out.classList.add('in');
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { input.textContent = prompts[0].prompt; show(prompts[0]); return; }
+  prompts.forEach(p => { new Image().src = p.image; });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   (async () => {
     for (let i = 0; my === runId; i++) {
