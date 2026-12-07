@@ -292,3 +292,4 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .bt-stat span{margin-top:10px;font-size:16px}
 .no-shot .bt-stat{grid-column:2/4}
 @media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto 200px 160px}.bento .bt-title{grid-column:1/3;grid-row:auto;padding:26px}.bt-wide{grid-column:1/3}.no-shot .bt-stat{grid-column:1/3}.bt-stat{padding:18px}.bt-stat b{font-size:40px}.bt-stat span{font-size:14px}}
+.bt img[src$=".svg"]{object-fit:contain}
