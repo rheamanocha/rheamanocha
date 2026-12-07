@@ -19,8 +19,8 @@
     "bento": {
       "wide": "assets/img/catchup/home-art.svg",
       "wideAlt": "Illustration of a document with highlighted changes and a summary",
-      "stat": "3",
-      "label": "apps: Word, Excel, and PowerPoint"
+      "stat": "What changed?",
+      "label": "answered in a short summary, without rereading everything"
     }
   },
   "draft": true,
