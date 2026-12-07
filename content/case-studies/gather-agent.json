@@ -8,7 +8,7 @@
   "team": "Office AI Experiences and Automation",
   "status": "Explored, not shipped",
   "tags": ["AI agents", "Automation", "Exploratory"],
-  "cover": { "kind": "agent", "image": "", "alt": "" },
+  "cover": { "kind": "agent", "image": "assets/img/gather/home-art.svg", "alt": "Illustration of replies from four people collected into one tracked list" },
   "draft": true,
   "sections": [
     { "type": "text", "heading": "The opportunity", "body": "[What question the team was trying to answer about agents and automation.]" },
