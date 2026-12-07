@@ -304,3 +304,11 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 
 .proto iframe[src*="catch-up-flyout"]{aspect-ratio:auto;height:auto}
 @supports (height:1cqw){.proto:has(iframe[src*="catch-up-flyout"]){container-type:inline-size}.proto iframe[src*="catch-up-flyout"]{height:calc(64.7cqw + 76px)}}
+/* phones and small tablets: compact 2x2 work grid */
+@media(max-width:860px){
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.work-grid .tile:first-child{display:block;grid-column:auto;padding:0;border:0}
+.work-grid .tile .cover{opacity:1;filter:none;border-radius:14px}
+.work-grid .tile h3,.work-grid .tile:first-child h3,.work-grid .tile:not(:first-child) h3{font-size:19px;line-height:1.2;margin:10px 0 4px}
+.work-grid .tile p,.work-grid .tile:first-child p,.work-grid .tile:not(:first-child) p{font-size:14px;line-height:1.45}}
+@media(max-width:640px){.work-grid .tile h3,.work-grid .tile:first-child h3,.work-grid .tile:not(:first-child) h3{font-size:16px}.work-grid .tile p,.work-grid .tile:first-child p,.work-grid .tile:not(:first-child) p{display:none}}
