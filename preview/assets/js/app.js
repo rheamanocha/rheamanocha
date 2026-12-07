@@ -175,7 +175,7 @@ function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
   <div class="wrap about-hero reveal-hero">
-    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}</div>
+    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a></p>` : ''}</div>
     <div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>
   </div>
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
