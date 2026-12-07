@@ -159,7 +159,7 @@ async function renderCase(slug, my) {
     const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
     if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
-    else if (s.type === 'metrics') b = `<div class="metrics">${(s.metrics || []).map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
+    else if (s.type === 'metrics') b = `${s.body ? paras(s.body) : ''}<div class="metrics">${(s.metrics || []).map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
     else if (s.type === 'image') b = `<figure><div class="shot">${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.caption || '')}">` : 'Add a screenshot or prototype here'}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'button') b = `${s.body ? paras(s.body) : ''}<p><a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Open')} <span aria-hidden="true">&#8599;</span></a></p>`;

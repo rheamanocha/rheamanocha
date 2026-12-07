@@ -14,8 +14,10 @@
   ],
   "cover": {
     "kind": "video",
-    "image": "assets/img/stream/cover.jpg",
-    "alt": "Screen recording with a movable camera bubble"
+    "image": "assets/img/stream/home-art.svg",
+    "alt": "Illustration of a screen being recorded with a camera bubble",
+    "hero": "assets/img/stream/cover.jpg",
+    "heroAlt": "Screen recording with a movable camera bubble"
   },
   "draft": false,
   "sections": [
@@ -83,11 +85,6 @@
       "caption": ""
     },
     {
-      "type": "text",
-      "heading": "Shipping",
-      "body": "The new recorder reached all internal users, then a 50% public flight by December 2023."
-    },
-    {
       "type": "metrics",
       "heading": "Impact",
       "metrics": [
@@ -103,11 +100,12 @@
           "value": "8+",
           "label": "accessibility bugs fixed during rollout"
         }
-      ]
+      ],
+      "body": "The new recorder reached all internal users, then a 50% public flight by December 2023."
     },
     {
       "type": "gallery",
-      "heading": "Using it myself",
+      "heading": "Testing the product",
       "body": "I frequently used the recorder internally to share updates about the project, so I could feel firsthand how our design decisions made the product easier to use.\n\nMany of the changes I was responsible for were still in use in 2026.",
       "items": [
         {
