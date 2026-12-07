@@ -157,6 +157,13 @@
       "wide": true
     },
     {
+      "type": "prototype",
+      "heading": "Exploration: a flyout option",
+      "src": "prototypes/catch-up-flyout.html",
+      "title": "Clickable Catch Up flyout exploration",
+      "caption": "An option we explored: Catch Up as a lightweight flyout, with filters for contributors, edits, mentions, and comments."
+    },
+    {
       "type": "text",
       "heading": "Staging the value",
       "body": "We shipped in stages (“crawl, walk, run”): simple change summaries first, then comments and mentions, then more surfaces.",

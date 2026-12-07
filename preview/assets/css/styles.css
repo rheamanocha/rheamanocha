@@ -301,3 +301,6 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .bt-wide img[src$="keynote.jpg"]{object-position:50% 80%}
 .gallery.wide img[src*="catchup/summary"]{max-width:420px;margin:0 auto;border:1px solid var(--line)}
 .bt-shot img[src*="catchup/summary"]{object-position:top}
+
+.proto iframe[src*="catch-up-flyout"]{aspect-ratio:auto;height:auto}
+@supports (height:1cqw){.proto:has(iframe[src*="catch-up-flyout"]){container-type:inline-size}.proto iframe[src*="catch-up-flyout"]{height:calc(64.7cqw + 76px)}}
