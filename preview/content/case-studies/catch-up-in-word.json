@@ -3,9 +3,9 @@
   "title": "Catch Up in Word",
   "summary": "Helping people pick a shared document back up without rereading all of it.",
   "company": "Microsoft",
-  "role": "Product Designer",
-  "timeline": "May 2025 to present",
-  "team": "Office Shared Experiences",
+  "role": "Design lead for Catch Up in Word",
+  "timeline": "2025–2026",
+  "team": "PM, engineering, applied science, user research, and partner design teams",
   "status": "Shipped",
   "tags": [
     "Word",
@@ -24,17 +24,17 @@
       "kicker": "The question"
     }
   },
-  "draft": true,
+  "draft": false,
   "sections": [
     {
       "type": "text",
-      "heading": "The problem",
-      "body": "Shared documents keep moving while you’re away. Coming back to one usually means digging through tracked edits and comment threads to rebuild the story before you can contribute again."
+      "heading": "Overview",
+      "body": "Catch Up in Microsoft 365 Copilot helps people see what changed in a shared Word document since they last looked: who changed what, which conversations are still open, and what needs their attention.\n\nI set the UX vision, led a pivot to a chat-based experience, wrote the design spec engineering built from, and led and shaped the research behind it."
     },
     {
       "type": "text",
-      "heading": "The solution",
-      "body": "Copilot in Word pulls the changes into a short summary, so returning to a document starts with knowing what’s different instead of hunting for it."
+      "heading": "The problem",
+      "body": "Coming back to a busy shared document, it’s hard to work out what changed and why it matters. Earlier catch-up experiences listed comment activity and edits, but gave little context, were often empty, and didn’t help people decide what to focus on. People had to piece the story together from version history and comment threads."
     },
     {
       "type": "linkedin",
@@ -44,42 +44,123 @@
     },
     {
       "type": "bullets",
-      "heading": "My role",
+      "heading": "Vision and alignment",
       "items": [
-        "[What you owned from start to finish]",
-        "[Who you partnered with]",
-        "[Decisions you drove]"
+        "Set the design direction for Catch Up in Word, clarifying what each entry point should do and which user need it serves.",
+        "Ran workshops with design, PM, and engineering to break down a messy problem space, frame testable hypotheses, and agree on one direction.",
+        "Built a leadership presentation with research-based design principles, UX recommendations, and a cross-surface roadmap that won buy-in."
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "Research",
+      "columns": [
+        "Study",
+        "My part",
+        "What it drove"
+      ],
+      "rows": [
+        [
+          "Concept testing: 9 interviews across industries",
+          "Set up the study, wrote the guide, ran sessions, and synthesized with AI tools",
+          "Design principles and direction for the next version"
+        ],
+        [
+          "Customer co-development sessions",
+          "Led one session and designed prototypes for another",
+          "Structured output, and keeping “catch up” separate from “take action”"
+        ],
+        [
+          "Prompt-wording survey: 30 participants",
+          "Co-led with my PM",
+          "Suggested prompt wording, then tested in live experiments"
+        ],
+        [
+          "Role and context framework",
+          "Co-created",
+          "A shared model of how catch-up should differ by role"
+        ]
+      ]
+    },
+    {
+      "type": "bullets",
+      "heading": "What we learned",
+      "items": [
+        "**Structure over prose:** people strongly prefer scannable output to long AI text.",
+        "**“Since my last visit”:** people anchor on their own last visit, not on dates, and say “summarize” or “show” more naturally than “catch me up.”",
+        "**Attention management:** for comments, people want to see where they were mentioned, what’s waiting on them, and get there fast.",
+        "**Meaning matters:** people want who did what by default, and care more about decisions than formatting changes.",
+        "**Context has a limit:** mixing in information from outside the document can tip from helpful to overwhelming."
+      ],
+      "level": 3
+    },
+    {
+      "type": "table",
+      "heading": "Key design decisions",
+      "columns": [
+        "Decision",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Move Catch Up from a small panel into Copilot Chat",
+          "Allows follow-up questions and richer context"
+        ],
+        [
+          "Lead with a structured summary: changes, discussions, decisions, and action items",
+          "Research showed a strong preference for scannable sections"
+        ],
+        [
+          "Show who did what, with links back into the document",
+          "People expect attribution and a fast path back"
+        ],
+        [
+          "Treat “catch up” and “take action” as separate but connected jobs",
+          "Looking back and looking forward are different needs"
+        ],
+        [
+          "Use existing design-system components first",
+          "Less engineering risk and consistency with Copilot"
+        ],
+        [
+          "Write suggested prompts in users’ own words",
+          "Survey language guided the wording tested in experiments"
+        ],
+        [
+          "Add an overview line, and say “most relevant” only when content was left out",
+          "Being clear about scope builds trust"
+        ]
       ]
     },
     {
       "type": "text",
-      "heading": "Process",
-      "body": "[How you learned about the problem: research, data, prototypes, critiques. Name one thing that changed your mind.]"
+      "heading": "Staging the value",
+      "body": "We shipped in stages (“crawl, walk, run”): simple change summaries first, then comments and mentions, then more surfaces.",
+      "level": 3
     },
     {
-      "type": "image",
-      "heading": "Key screens",
-      "image": "",
-      "caption": "[Describe what the reader should notice]"
+      "type": "text",
+      "heading": "Delivery",
+      "body": "I designed the first version end to end, wrote the spec engineering implemented, and set up internal dogfooding. I also co-owned experiments to make catch-up richer, and started a weekly design and engineering sync."
     },
     {
-      "type": "metrics",
+      "type": "bullets",
       "heading": "Impact",
-      "metrics": [
-        {
-          "value": "[Number]",
-          "label": "[What it measures]"
-        },
-        {
-          "value": "[Number]",
-          "label": "[What it measures]"
-        }
+      "items": [
+        "Catch Up in Copilot Chat launched in Word for the web in 2026 and was featured on the Microsoft 365 Copilot blog.",
+        "Research and design principles shaped product plans and the move to a chat-based experience.",
+        "The role matrix and the “catch up, then act” model now guide how partner teams think about the space.",
+        "Prototypes, specs, and regular syncs kept design, PM, and engineering aligned."
       ]
     },
     {
-      "type": "text",
+      "type": "bullets",
       "heading": "What I learned",
-      "body": "[One honest takeaway about designing AI for a document tool used at scale.]"
+      "items": [
+        "**Pivots are easier when research is portable.** Principles from one surface carried straight into the next.",
+        "**Clear structure beats clever prose** in AI output.",
+        "**Bring artifacts, not opinions.** Prototypes and specs move decisions forward."
+      ]
     }
   ]
 }
