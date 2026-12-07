@@ -147,5 +147,10 @@
         "**Technical design craft:** through this and other camera projects, I built depth in writing specs, redlining, and prototyping to communicate design intent."
       ]
     }
+  ],
+  "catchup": [
+    "**Problem:** screen recording was the main use case, but the flow was hard to use.",
+    "**My part:** led the redesign end to end, adding a movable camera bubble.",
+    "**Outcome:** +9.9% start-to-upload in early data."
   ]
 }
