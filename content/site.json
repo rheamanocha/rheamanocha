@@ -225,7 +225,7 @@
   "about": {
     "headline": "I like making complicated software feel obvious.",
     "intro": "I'm a Product Designer at Microsoft on Office Shared Experiences, where I work on Catch Up in Word and Copilot. Before that, I worked on AI experiences and automation, and on Microsoft Stream.\n\nI studied at Purdue and co-founded benefit.design, a nonprofit that connects student volunteer designers with nonprofits that need design help.\n\nThese days, a lot of my thinking happens in code. I prototype with Claude to test ideas quickly, and I bring that speed back into design work.",
-    "photo": "assets/img/about/headshot.jpg",
+    "photo": "assets/img/about/headshot.jpg?v=3",
     "how": [
       {
         "title": "Grounded in research",
@@ -317,7 +317,7 @@
         ]
       }
     },
-    "photoBack": "assets/img/about/machu-picchu.jpg",
+    "photoBack": "assets/img/about/machu-picchu.jpg?v=3",
     "photoBackAlt": "Rhea at Machu Picchu"
   },
   "footer": {

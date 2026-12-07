@@ -367,3 +367,4 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 @media(prefers-reduced-motion:reduce){.squig path,.agent-card,.agent-btn span,.agent-dots i{animation:none}.agent-card li{animation:none;opacity:1}.agent-dots{display:none}.flip-in{transition:none}}
 .bt-wide:has(img[src$="word-wide.jpg"]){padding:24px 24px 0 0;overflow:hidden}
 .bt-wide img[src$="word-wide.jpg"]{object-position:100% 0;border-radius:0 14px 0 0;box-shadow:0 0 36px rgba(14,27,61,.30),0 4px 12px rgba(14,27,61,.18)}
+.portrait,.portrait.flip{aspect-ratio:3/4}
