@@ -118,6 +118,47 @@ async function renderHome(my) {
     <a class="tile" href="${csLink(cs.slug)}">${cover(cs)}
       <h3>${esc(cs.title)}</h3><p>${esc(cs.summary)}</p>
       <div class="tags">${(cs.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></a>`).join('');
+  drawArt();
+}
+
+// Home cards: illustrations sketch themselves in on hover/focus; on touch screens, once when scrolled into view.
+function drawArt() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#work-grid .tile').forEach(async tile => {
+    const img = tile.querySelector('.cover img[src$=".svg"]');
+    if (!img) return;
+    const res = await fetch(img.getAttribute('src')).catch(() => null);
+    if (!res || !res.ok) return;
+    const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').documentElement;
+    if (svg.nodeName !== 'svg') return;
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.setAttribute('class', 'draw-art');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', img.alt);
+    img.replaceWith(svg);
+    // skip the background rect and clip shapes
+    const shapes = [...svg.querySelectorAll('rect,circle,path,ellipse')]
+      .filter(e => !e.closest('clipPath') && (e.getAttribute('fill') || 'none') !== 'none').slice(1);
+    const step = Math.min(18, 900 / shapes.length);
+    let timer;
+    const play = () => {
+      if (timer) return;
+      shapes.forEach((e, i) => {
+        e.setAttribute('pathLength', 1);
+        e.style.setProperty('--c', e.getAttribute('fill'));
+        e.style.animationDelay = `${i * step}ms`;
+        e.classList.add('draw');
+      });
+      timer = setTimeout(() => { shapes.forEach(e => e.classList.remove('draw')); timer = 0; }, 2100);
+    };
+    if (matchMedia('(hover: hover)').matches) {
+      tile.addEventListener('pointerenter', play);
+      tile.addEventListener('focus', play);
+    } else {
+      const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { play(); io.disconnect(); } }, { threshold: .6 });
+      io.observe(tile);
+    }
+  });
 }
 
 function pubs(p) {
