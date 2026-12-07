@@ -162,7 +162,7 @@ async function renderCase(slug, my) {
     if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
     else if (s.type === 'metrics') b = `${s.body ? paras(s.body) : ''}<div class="metrics">${(s.metrics || []).map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
     else if (s.type === 'image') b = `<figure><div class="shot">${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.caption || '')}">` : 'Add a screenshot or prototype here'}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
-    else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+    else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery${s.wide ? ' wide' : ''}">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'button') b = `${s.body ? paras(s.body) : ''}<p><a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Open')} <span aria-hidden="true">&#8599;</span></a></p>`;
     else if (s.type === 'linkedin') b = `<figure class="li-embed"><iframe src="${esc(s.src)}" title="${esc(s.title || 'LinkedIn post')}" loading="lazy" allowfullscreen></iframe></figure>`;
     else if (s.type === 'embed') b = `<figure class="embed"><iframe src="${esc(s.src)}" title="${esc(s.title || s.heading || 'Embedded document')}" loading="lazy" allow="fullscreen"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}${s.link ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the full PDF</a>` : ''}</figcaption>` : ''}</figure>`;
@@ -178,10 +178,18 @@ async function renderCase(slug, my) {
   const nextSlug = feat[(feat.indexOf(cs.slug) + 1) % feat.length];
   const n = nextSlug && nextSlug !== cs.slug ? await study(nextSlug) : null;
   if (my !== runId) return;
-  app().innerHTML = `<div class="wrap"><div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
+  const bt = cs.cover?.bento;
+  const metaList = `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const head = bt ? `<div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
+    <div class="bento${bt.shot ? '' : ' no-shot'}"><div class="bt bt-title"><h1>${esc(cs.title)}</h1><p>${esc(cs.summary)}</p></div>
+    <div class="bt bt-wide"><img src="${esc(bt.wide)}" alt="${esc(bt.wideAlt)}"></div>
+    ${bt.shot ? `<div class="bt bt-shot"><img src="${esc(bt.shot)}" alt="${esc(bt.shotAlt)}"></div>` : ''}
+    <div class="bt bt-stat${bt.stat ? '' : ' bt-story'}"><small>${esc(bt.kicker)}</small>${bt.stat ? `<b>${esc(bt.stat)}</b>` : ''}<span>${esc(bt.label)}</span></div></div>
+    ${metaList}</div>` : `<div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
     <h1>${esc(cs.title)}</h1><p class="cs-sum">${esc(cs.summary)}</p>
-    <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
-    <div class="cs-cover">${cover(cs, true)}</div>
+    ${metaList}</div>
+    <div class="cs-cover">${cover(cs, true)}</div>`;
+  app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;

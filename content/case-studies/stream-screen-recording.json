@@ -17,7 +17,16 @@
     "image": "assets/img/stream/home-art.svg",
     "alt": "Illustration of a screen being recorded with a camera bubble",
     "hero": "assets/img/stream/cover.jpg",
-    "heroAlt": "Screen recording with a movable camera bubble"
+    "heroAlt": "Screen recording with a movable camera bubble",
+    "bento": {
+      "wide": "assets/img/stream/cover.jpg",
+      "wideAlt": "Screen recording with a movable camera bubble",
+      "shot": "assets/img/stream/using-recording.jpg",
+      "shotAlt": "Using the recorder to walk through design explorations",
+      "stat": "+9.9%",
+      "label": "increase in start-to-upload in early data",
+      "kicker": "Impact"
+    }
   },
   "draft": false,
   "sections": [

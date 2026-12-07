@@ -1,21 +1,230 @@
 {
   "slug": "gather-agent",
-  "title": "Copilot Actions",
-  "summary": "Exploring how an AI agent could finish tasks for people instead of just answering questions.",
+  "title": "Gather, a Copilot Actions agent",
+  "summary": "A brand-new product that collects information from your colleagues, so you don’t have to chase it.",
   "company": "Microsoft",
-  "role": "[Your role]",
-  "timeline": "[Timeline]",
-  "team": "Office AI Experiences and Automation",
-  "status": "Explored, not shipped",
-  "tags": ["AI agents", "Automation", "Exploratory"],
-  "cover": { "kind": "agent", "image": "assets/img/gather/home-art.svg", "alt": "Illustration of replies from four people collected into one tracked list" },
-  "draft": true,
+  "role": "Design owner, first release; co-designer, agent MVP; author, agentic vision prototype",
+  "timeline": "2024–2025",
+  "team": "PM, a second product designer, engineering, content design, and user research",
+  "tags": [
+    "AI agents",
+    "Copilot Actions"
+  ],
+  "cover": {
+    "kind": "keynote",
+    "image": "assets/img/gather/home-art.svg",
+    "alt": "Illustration of replies from four people collected into one tracked list",
+    "hero": "assets/img/gather/keynote.jpg",
+    "heroAlt": "Gather on the keynote screen at Microsoft Ignite",
+    "bento": {
+      "wide": "assets/img/gather/keynote.jpg",
+      "wideAlt": "Gather on the keynote screen at Microsoft Ignite",
+      "shot": "assets/img/gather/bento-card.jpg",
+      "shotAlt": "A Gather follow-up card in Teams",
+      "stat": "",
+      "label": "My vision prototype earned executive support and helped move the product toward an agentic experience.",
+      "kicker": "Impact"
+    }
+  },
+  "draft": false,
   "sections": [
-    { "type": "text", "heading": "The opportunity", "body": "[What question the team was trying to answer about agents and automation.]" },
-    { "type": "bullets", "heading": "My role", "items": ["[What you owned]", "[Who you partnered with]", "[Decisions you drove]"] },
-    { "type": "text", "heading": "How I explored it", "body": "[The prototypes, experiments, or vibe coded demos you used to test ideas. This is a good place to show your speed.]" },
-    { "type": "image", "heading": "Concepts", "image": "", "caption": "[What the reader should notice]" },
-    { "type": "text", "heading": "Design principles for agents", "body": "[How you thought about trust, control, and handing work to an agent.]" },
-    { "type": "text", "heading": "Why it didn't ship, and what I took from it", "body": "[Be direct about the outcome. Hiring managers value what you learned when a project ends early.]" }
+    {
+      "type": "text",
+      "heading": "Overview",
+      "body": "Gather was a brand-new product that helps people collect information or get action from a group of colleagues, such as pulling together a team update by Friday. I owned the design of its first release and shaped the vision for a conversational, multi-turn agent that messages people, follows up, adapts when plans change, and returns a clean summary."
+    },
+    {
+      "type": "gallery",
+      "wide": true,
+      "items": [
+        {
+          "image": "assets/img/gather/announce.jpg",
+          "caption": "The Copilot Actions announcement"
+        },
+        {
+          "image": "assets/img/gather/private-preview.jpg",
+          "caption": "Announced in private preview"
+        }
+      ],
+      "body": "At Microsoft Ignite, Satya Nadella and Rajesh Jha announced Copilot Actions, my team’s work, including the Gather agent.",
+      "heading": "Announced at Ignite"
+    },
+    {
+      "type": "text",
+      "heading": "Problem",
+      "body": "Our initial target users were executive administrators, who frequently need to gather information from large groups of people. Collecting an update, feedback, or a file sounds simple, but at that scale most of the work is the overhead around the request."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "**Tracking:** keeping tabs on who has responded and who has not, across several requests at once.",
+        "**Following up:** nudging people repeatedly, which costs both time and goodwill.",
+        "**Organizing:** pulling scattered replies together into something usable."
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "Research",
+      "columns": [
+        "Activity",
+        "My part",
+        "What it drove"
+      ],
+      "rows": [
+        [
+          "Concept test of five setup treatments",
+          "Led",
+          "Direction for the guided setup pages"
+        ],
+        [
+          "Scenario research for the first release",
+          "Co-ran with PM",
+          "A narrower set of scenarios the team could commit to"
+        ],
+        [
+          "22 sessions on the agent prototype",
+          "Design partner; my prototype was tested",
+          "Naming, messaging, and preview decisions"
+        ],
+        [
+          "Preview and in-product feedback",
+          "Monitored",
+          "Priority for groups and distribution lists"
+        ],
+        [
+          "Competitive analysis of AI agents",
+          "Led",
+          "Recommendation to differentiate through Microsoft 365 integration"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "What we learned",
+      "level": 3,
+      "columns": [
+        "Finding",
+        "What it meant for design"
+      ],
+      "rows": [
+        [
+          "One-to-one messages were easier to find than group chat requests, felt less like spam, and protected privacy.",
+          "Gather messages each person individually."
+        ],
+        [
+          "People wanted to know what would happen after they hit send.",
+          "A preview of the plan and the exact message, for approval first."
+        ],
+        [
+          "People did not assume reminders would be sent unless told, and wanted to know the schedule.",
+          "Tell people reminders will be sent, and when."
+        ],
+        [
+          "In a side-by-side test, 5 of 8 participants preferred the name “Gather.”",
+          "The agent kept the name Gather."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "First release",
+      "body": "I owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+    },
+    {
+      "type": "gallery",
+      "wide": true,
+      "items": [
+        {
+          "image": "assets/img/gather/request.jpg",
+          "caption": "Gather messages each person on the requester’s behalf, clearly labeled as AI-generated."
+        },
+        {
+          "image": "assets/img/gather/complete.jpg",
+          "caption": "A follow-up card lets recipients mark a task complete in one click."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "A design system for Gather",
+      "body": "I built a project-specific design system to speed up my own workflow. With reusable pieces in place, I could turn ideas into screens and prototypes faster, and spend more of my time on the experience itself.",
+      "level": 3
+    },
+    {
+      "type": "text",
+      "heading": "From first release to agent",
+      "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear."
+    },
+    {
+      "type": "table",
+      "heading": "Key design decisions",
+      "columns": [
+        "Decision",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Bring Gather into Copilot chat",
+          "Create and manage requests in natural language"
+        ],
+        [
+          "Send requests as the person asking",
+          "People respond to colleagues they know"
+        ],
+        [
+          "Preview the plan and exact message",
+          "It goes out in the requester’s name, so they approve it"
+        ],
+        [
+          "Message people individually",
+          "Better response, more privacy, less noise"
+        ],
+        [
+          "Adaptive reminders",
+          "Fixed schedules led to weaker response"
+        ],
+        [
+          "Conversational replies",
+          "Richer answers without lost work"
+        ],
+        [
+          "Two request types: collect information and request action",
+          "Covers gathering input and prompting people to act"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Staging the value",
+      "body": "Rather than waiting for the full agent, we planned to deliver value in increments, so people could benefit sooner while we kept learning.",
+      "level": 3
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "**First release:** guided scenarios in Copilot Actions, shipped to Targeted Release.",
+        "**Agent MVP:** a conversational, multi-turn agent, designed and specified as the basis for the proof of concept.",
+        "**Broader reach:** support for groups and distribution lists, requested by preview customers and phased in."
+      ]
+    },
+    {
+      "type": "bullets",
+      "heading": "Impact",
+      "items": [
+        "The first release shipped to Targeted Release customers, with interest from customers and partners.",
+        "My vision prototype earned executive support and helped move the product toward an agentic experience.",
+        "The designs became the blueprint for the engineering proof of concept.",
+        "Weekly priority syncs, engineering share-outs, and a tracked design backlog improved alignment."
+      ]
+    },
+    {
+      "type": "bullets",
+      "heading": "What I learned",
+      "items": [
+        "**Research is a design tool, not a checkpoint.** Continuous testing let us change course based on evidence.",
+        "**Vision work can change direction.** A concrete prototype gave leadership something to rally behind.",
+        "**Stay flexible.** AI products change quickly, and design processes have to adapt."
+      ]
+    }
   ]
 }

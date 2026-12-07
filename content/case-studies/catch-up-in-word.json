@@ -15,7 +15,14 @@
   "cover": {
     "kind": "catchup",
     "image": "assets/img/catchup/home-art.svg",
-    "alt": "Illustration of a document with highlighted changes and a catch-up summary"
+    "alt": "Illustration of a document with highlighted changes and a catch-up summary",
+    "bento": {
+      "wide": "assets/img/catchup/home-art.svg",
+      "wideAlt": "Illustration of a document with highlighted changes and a summary",
+      "stat": "What changed?",
+      "label": "Answered in a short summary, without rereading everything",
+      "kicker": "The question"
+    }
   },
   "draft": true,
   "sections": [
