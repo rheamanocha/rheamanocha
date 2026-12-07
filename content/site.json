@@ -318,7 +318,39 @@
       }
     },
     "photoBack": "assets/img/about/machu-picchu.jpg",
-    "photoBackAlt": "Rhea at Machu Picchu"
+    "photoBackAlt": "Rhea at Machu Picchu",
+    "outsideCards": [
+      {
+        "icon": "mountain",
+        "title": "National parks",
+        "text": "A good trail, a big view, and feeling very small."
+      },
+      {
+        "icon": "plane",
+        "title": "Travel",
+        "text": "Wandering a new place without too strict a plan."
+      },
+      {
+        "icon": "shoe",
+        "title": "Endurance training",
+        "text": "I'm happiest with a race on the calendar."
+      },
+      {
+        "icon": "book",
+        "title": "Reading",
+        "text": "There's always a book going."
+      },
+      {
+        "icon": "party",
+        "title": "Hosting",
+        "text": "Dinners, game nights, and sweating the details."
+      },
+      {
+        "icon": "chart",
+        "title": "Playing with data",
+        "text": "I'll spend a weekend digging through my own stats."
+      }
+    ]
   },
   "footer": {
     "headline": "Let's talk about AI, enterprise design, or building in code.",

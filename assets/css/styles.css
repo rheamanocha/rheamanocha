@@ -367,3 +367,15 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 @media(prefers-reduced-motion:reduce){.squig path,.agent-card,.agent-btn span,.agent-dots i{animation:none}.agent-card li{animation:none;opacity:1}.agent-dots{display:none}.flip-in{transition:none}}
 .bt-wide:has(img[src$="word-wide.jpg"]){padding:24px 24px 0 0;overflow:hidden}
 .bt-wide img[src$="word-wide.jpg"]{object-position:100% 0;border-radius:0 14px 0 0;box-shadow:0 0 36px rgba(14,27,61,.30),0 4px 12px rgba(14,27,61,.18)}
+
+/* Outside the work stickers */
+.stickers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;text-align:center}
+.sticker{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 14px;border:6px solid #fff;border-radius:50%;background:var(--sun);box-shadow:0 6px 18px rgba(11,27,63,.16);transform:rotate(-7deg);transition:transform .25s}
+.stickers li:nth-child(even) .sticker{transform:rotate(6deg);border-radius:28px}
+.stickers li:nth-child(3n+2) .sticker{background:var(--cobalt);color:#fff}
+.stickers li:nth-child(3n) .sticker{background:var(--tint-teal)}
+.stickers li:hover .sticker{transform:rotate(0) scale(1.08)}
+.sticker svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.stickers h3{margin:0 0 4px;font-size:20px}
+.stickers p{margin:0 auto;max-width:26ch;color:var(--ink2);font-size:15px;line-height:1.45}
+@media(max-width:720px){.stickers{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}}
