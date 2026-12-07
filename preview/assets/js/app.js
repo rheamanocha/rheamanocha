@@ -184,7 +184,7 @@ async function renderCase(slug, my) {
     <div class="bento${bt.shot ? '' : ' no-shot'}"><div class="bt bt-title"><h1>${esc(cs.title)}</h1><p>${esc(cs.summary)}</p></div>
     <div class="bt bt-wide"><img src="${esc(bt.wide)}" alt="${esc(bt.wideAlt)}"></div>
     ${bt.shot ? `<div class="bt bt-shot"><img src="${esc(bt.shot)}" alt="${esc(bt.shotAlt)}"></div>` : ''}
-    <div class="bt bt-stat"><b>${esc(bt.stat)}</b><span>${esc(bt.label)}</span></div></div>
+    <div class="bt bt-stat${bt.stat ? '' : ' bt-story'}"><small>${esc(bt.kicker)}</small>${bt.stat ? `<b>${esc(bt.stat)}</b>` : ''}<span>${esc(bt.label)}</span></div></div>
     ${metaList}</div>` : `<div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
     <h1>${esc(cs.title)}</h1><p class="cs-sum">${esc(cs.summary)}</p>
     ${metaList}</div>

@@ -20,7 +20,8 @@
       "wide": "assets/img/catchup/home-art.svg",
       "wideAlt": "Illustration of a document with highlighted changes and a summary",
       "stat": "What changed?",
-      "label": "answered in a short summary, without rereading everything"
+      "label": "Answered in a short summary, without rereading everything",
+      "kicker": "The question"
     }
   },
   "draft": true,

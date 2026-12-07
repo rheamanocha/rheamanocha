@@ -23,8 +23,9 @@
       "wideAlt": "Screen recording with a movable camera bubble",
       "shot": "assets/img/stream/using-recording.jpg",
       "shotAlt": "Using the recorder to walk through design explorations",
-      "stat": "No extension",
-      "label": "camera and screen, combined right in the browser"
+      "stat": "+9.9%",
+      "label": "increase in start-to-upload in early data",
+      "kicker": "Impact"
     }
   },
   "draft": false,

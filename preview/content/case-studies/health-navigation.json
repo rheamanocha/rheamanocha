@@ -23,8 +23,9 @@
       "wideAlt": "Four illustrated roadmap pages",
       "shot": "assets/img/health/home-art.svg",
       "shotAlt": "Illustration of the guidebook",
-      "stat": "Speaking up",
-      "label": "one reader said it gave her the confidence to say no at a doctor’s appointment"
+      "stat": "",
+      "label": "The booklet gave her the confidence to say no to something she didn’t want at a doctor’s appointment.",
+      "kicker": "From a reader"
     }
   },
   "draft": false,

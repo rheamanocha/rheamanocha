@@ -21,8 +21,9 @@
       "wideAlt": "Gather on the keynote screen at Microsoft Ignite",
       "shot": "assets/img/gather/bento-card.jpg",
       "shotAlt": "A Gather follow-up card in Teams",
-      "stat": "Ignite",
-      "label": "announced on the keynote stage"
+      "stat": "1:1 > group",
+      "label": "Individual messages were easier to find and felt less like spam than group chat requests",
+      "kicker": "Research insight"
     }
   },
   "draft": false,
