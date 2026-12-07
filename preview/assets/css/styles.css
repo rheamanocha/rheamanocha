@@ -327,3 +327,21 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .swap-panel{margin:14px 0 0}.swap-panel img{display:block;width:100%;border-radius:14px}
 .tl .swap-panel{border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:130px}.tl h4{margin:0 0 8px;font-size:19px}.tl p{margin:0}
 .swap-panel[hidden]{display:none}
+/* phone menu: three candy-colored lines on a sunny button that morph into an X */
+.menu-btn{display:none}
+@media(max-width:640px){
+.menu-btn{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;width:46px;height:46px;padding:0 12px;border:0;border-radius:50%;background:var(--sun);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.menu-btn:active{transform:scale(.88) rotate(-12deg)}
+.menu-btn i{display:block;height:3px;border-radius:3px;background:var(--ink);transition:transform .3s cubic-bezier(.3,1.6,.5,1),width .3s,opacity .2s}
+.menu-btn i:nth-child(1){width:22px}.menu-btn i:nth-child(2){width:15px;background:var(--cobalt)}.menu-btn i:nth-child(3){width:19px}
+.menu-btn[aria-expanded="true"]{transform:rotate(90deg)}
+.menu-btn[aria-expanded="true"] i{width:22px}
+.menu-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav{position:absolute;top:calc(100% + 8px);right:16px;width:210px;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:#fff;border:1.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--sun);visibility:hidden;opacity:0;transform:translateY(-8px) scale(.92);transform-origin:top right;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .2s,visibility .3s}
+.nav.open{visibility:visible;opacity:1;transform:none}
+.nav a:not(.pill),.nav .hide-s{display:block;font-size:17px;padding:11px 14px}
+.nav .pill{margin:4px 0 0;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.menu-btn,.menu-btn i,.nav{transition:none}}

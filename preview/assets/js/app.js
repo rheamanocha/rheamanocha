@@ -37,7 +37,8 @@ function renderHeader(route) {
   const item = (t, h, cls = '', cur = false) => `<a class="${cls}" href="${h}"${cur ? ' aria-current="page"' : ''}>${t}</a>`;
   const home = activeLens ? `#for-${activeLens}` : '#home';
   $('#header').innerHTML = `<div class="wrap bar"><a class="brand" href="${home}">${esc(site.name)}</a>
-    <nav class="nav" aria-label="Main">${item('Work', '#work')}${item('Lab', '#lab', 'hide-s')}${item('About', '#about', '', route === 'about')}
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav class="nav" id="menu" aria-label="Main">${item('Work', '#work')}${item('Lab', '#lab', 'hide-s')}${item('About', '#about', '', route === 'about')}
     ${L.linkedin ? `<a class="hide-s" href="${esc(L.linkedin)}" rel="noopener">LinkedIn</a>` : ''}
     ${L.resume ? `<a class="pill" href="${esc(L.resume)}">Resume</a>` : ''}</nav></div>`;
 }
@@ -308,3 +309,16 @@ document.addEventListener('click', e => {
   box.querySelectorAll('[data-swap]').forEach(x => x.setAttribute('aria-pressed', x === btn));
   box.querySelectorAll('.swap-panel').forEach((x, k) => { x.hidden = k !== +btn.dataset.swap; });
 });
+
+// phone menu
+const setMenu = open => {
+  const b = document.querySelector('.menu-btn');
+  if (!b) return;
+  b.setAttribute('aria-expanded', open);
+  document.getElementById('menu').classList.toggle('open', open);
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('.menu-btn');
+  setMenu(b ? b.getAttribute('aria-expanded') !== 'true' : false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
