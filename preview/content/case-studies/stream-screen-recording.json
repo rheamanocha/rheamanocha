@@ -1,7 +1,7 @@
 {
   "slug": "stream-screen-recording",
   "title": "Screen recording in M365",
-  "summary": "Letting people record their screen and share it, without leaving Microsoft 365.",
+  "summary": "Making async video in Microsoft 365 feel more personal and clear.",
   "company": "Microsoft",
   "role": "Design lead, with a PM and engineering partner",
   "timeline": "2022–2024",
@@ -37,15 +37,31 @@
         "**Confidence before recording:** presenters should see their webcam preview before choosing a screen.",
         "**Control over composition:** presenters should be able to preview and switch layouts, with a choice of camera shapes.",
         "**Visual consistency:** screen recording views were grayscale and could not be themed."
-      ]
+      ],
+      "level": 3
     },
     {
-      "type": "bullets",
+      "type": "studies",
       "heading": "Research",
       "items": [
-        "**Unmoderated usability test of entry points, 18 participants (2022):** a screen-share icon felt familiar, while a mode selector was slow to find and did not clearly appear clickable. The icon button shipped as the web entry point.",
-        "**Interviews with 14 internal users (2023):** people mostly recorded screen and audio, retakes were frustrating, and the starting point was difficult to find. This reinforced screen recording as the priority.",
-        "**Survey on abandoned sessions, with my PM, 61 responses (2023):** people were unaware the feature existed, wanted editing tools, and had permission and resolution concerns. This raised how to make the camera's value clear right away."
+        {
+          "value": "18",
+          "study": "participants in an entry-point usability test (2022)",
+          "learned": "A screen-share icon felt familiar. A mode selector was slow to find and did not clearly look clickable.",
+          "impact": "The icon button shipped as the web entry point."
+        },
+        {
+          "value": "14",
+          "study": "internal users interviewed (2023)",
+          "learned": "People mostly recorded screen and audio, retakes were frustrating, and the starting point was hard to find.",
+          "impact": "Reinforced screen recording as the priority."
+        },
+        {
+          "value": "61",
+          "study": "responses to an abandoned-session survey, run with my PM (2023)",
+          "learned": "People did not know the feature existed, wanted editing tools, and had permission and resolution concerns.",
+          "impact": "Raised the question of how to make the camera's value clear right away."
+        }
       ]
     },
     {
@@ -61,10 +77,10 @@
     },
     {
       "type": "prototype",
-      "heading": "Try the flow",
+      "heading": "Preview screen recording in M365",
       "src": "prototypes/screen-recording.html",
       "title": "Clickable screen recording prototype",
-      "caption": "Click the highlighted areas to record, review, and upload."
+      "caption": ""
     },
     {
       "type": "text",
@@ -84,15 +100,29 @@
           "label": "relative lift in publishing among people who reached review, after follow-up changes"
         },
         {
-          "value": "−5.07%",
-          "label": "relative change in people starting a recording, a trade-off that remained"
+          "value": "8+",
+          "label": "accessibility bugs fixed during rollout"
         }
       ]
     },
     {
-      "type": "text",
-      "heading": "",
-      "body": "Many of the changes I was responsible for were still in use in 2026."
+      "type": "gallery",
+      "heading": "Using it myself",
+      "body": "I frequently used the recorder internally to share updates about the project, so I could feel firsthand how our design decisions made the product easier to use.\n\nMany of the changes I was responsible for were still in use in 2026.",
+      "items": [
+        {
+          "image": "assets/img/stream/using-recording.jpg",
+          "caption": "Walking through design explorations"
+        },
+        {
+          "image": "assets/img/stream/using-effects.jpg",
+          "caption": "Trying camera frames and effects"
+        },
+        {
+          "image": "assets/img/stream/using-resize.jpg",
+          "caption": "Moving and resizing the camera bubble"
+        }
+      ]
     },
     {
       "type": "text",

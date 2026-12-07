@@ -1,22 +1,144 @@
 {
   "slug": "stream-screen-recording",
   "title": "Screen recording in M365",
-  "summary": "Letting people record their screen and share it, without leaving Microsoft 365.",
+  "summary": "Making async video in Microsoft 365 feel more personal and clear.",
   "company": "Microsoft",
-  "role": "[Your role]",
-  "timeline": "[Timeline]",
-  "team": "[Team]",
+  "role": "Design lead, with a PM and engineering partner",
+  "timeline": "2022–2024",
+  "team": "Microsoft Stream (OneCamera)",
   "status": "Shipped",
-  "tags": ["Stream", "Video", "Enterprise"],
-  "cover": { "kind": "video", "image": "", "alt": "" },
-  "draft": true,
+  "tags": [
+    "Stream",
+    "Video",
+    "Enterprise"
+  ],
+  "cover": {
+    "kind": "video",
+    "image": "assets/img/stream/cover.jpg",
+    "alt": "Screen recording with a movable camera bubble"
+  },
+  "draft": false,
   "sections": [
-    { "type": "text", "heading": "The problem", "body": "[Who needed to record their screen, what got in the way, and why it mattered at work.]" },
-    { "type": "bullets", "heading": "My role", "items": ["[What you owned]", "[Who you partnered with]", "[Decisions you drove]"] },
-    { "type": "text", "heading": "Process", "body": "[How you explored the problem and what you tested.]" },
-    { "type": "image", "heading": "Key screens", "image": "", "caption": "[What the reader should notice]" },
-    { "type": "text", "heading": "The solution", "body": "[What shipped and why you designed it that way.]" },
-    { "type": "metrics", "heading": "Impact", "metrics": [{ "value": "[Number]", "label": "[What it measures]" }] },
-    { "type": "text", "heading": "What I learned", "body": "[One honest takeaway.]" }
+    {
+      "type": "text",
+      "heading": "Overview",
+      "body": "I led the redesign of screen recording in the camera that Microsoft Stream and partner apps share. The redesign made it possible to record a screen together with the presenter's camera feed, without building or installing a browser extension.\n\nIt also brought screen recording and backdrop into a single experience, and gave presenters control over the position and shape of their camera bubble. Early data showed a 9.9% increase in start-to-upload. This was the first feature I owned end to end."
+    },
+    {
+      "type": "text",
+      "heading": "Problem",
+      "body": "Screen recording was the primary use case, yet the flow presented significant usability issues, and screen recording and backdrop existed as separate experiences.\n\nStream shipped its first screen recorder in 2020. The recorder under redesign lived inside a shared camera, so its shortcomings carried into every app that used that camera.\n\nThe work also had to respect an intentional 15-minute recording limit, with longer recordings directed to Clipchamp."
+    },
+    {
+      "type": "bullets",
+      "heading": "Four gaps to close",
+      "items": [
+        "**Getting started:** the camera should be able to open directly into screen recording.",
+        "**Confidence before recording:** presenters should see their webcam preview before choosing a screen.",
+        "**Control over composition:** presenters should be able to preview and switch layouts, with a choice of camera shapes.",
+        "**Visual consistency:** screen recording views were grayscale and could not be themed."
+      ],
+      "level": 3
+    },
+    {
+      "type": "studies",
+      "heading": "Research",
+      "items": [
+        {
+          "value": "18",
+          "study": "participants in an entry-point usability test (2022)",
+          "learned": "A screen-share icon felt familiar. A mode selector was slow to find and did not clearly look clickable.",
+          "impact": "The icon button shipped as the web entry point."
+        },
+        {
+          "value": "14",
+          "study": "internal users interviewed (2023)",
+          "learned": "People mostly recorded screen and audio, retakes were frustrating, and the starting point was hard to find.",
+          "impact": "Reinforced screen recording as the priority."
+        },
+        {
+          "value": "61",
+          "study": "responses to an abandoned-session survey, run with my PM (2023)",
+          "learned": "People did not know the feature existed, wanted editing tools, and had permission and resolution concerns.",
+          "impact": "Raised the question of how to make the camera's value clear right away."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "heading": "Design decisions",
+      "items": [
+        "**One experience:** brought screen recording and backdrop together, and let the camera open straight into screen recording.",
+        "**Camera preview first:** showed the webcam preview before screen selection, with layouts that could be previewed and changed.",
+        "**Movable camera bubble:** our team developed an approach that combined the camera feed and screen share directly in the browser, with no extension needed. Presenters could reposition the bubble and change its shape.",
+        "**Edge cases:** handled the \"hall of mirrors\" effect, recording with the camera off, and closing the camera.",
+        "**Accessibility and theming:** made theming and Fluent components top priority, and improved contrast and responsive behavior."
+      ]
+    },
+    {
+      "type": "prototype",
+      "heading": "Preview screen recording in M365",
+      "src": "prototypes/screen-recording.html",
+      "title": "Clickable screen recording prototype",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Shipping",
+      "body": "The new recorder reached all internal users, then a 50% public flight by December 2023."
+    },
+    {
+      "type": "metrics",
+      "heading": "Impact",
+      "metrics": [
+        {
+          "value": "+9.9%",
+          "label": "start-to-upload in early data"
+        },
+        {
+          "value": "+3.90%",
+          "label": "relative lift in publishing among people who reached review, after follow-up changes"
+        },
+        {
+          "value": "8+",
+          "label": "accessibility bugs fixed during rollout"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "heading": "Using it myself",
+      "body": "I frequently used the recorder internally to share updates about the project, so I could feel firsthand how our design decisions made the product easier to use.\n\nMany of the changes I was responsible for were still in use in 2026.",
+      "items": [
+        {
+          "image": "assets/img/stream/using-recording.jpg",
+          "caption": "Walking through design explorations"
+        },
+        {
+          "image": "assets/img/stream/using-effects.jpg",
+          "caption": "Trying camera frames and effects"
+        },
+        {
+          "image": "assets/img/stream/using-resize.jpg",
+          "caption": "Moving and resizing the camera bubble"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What I learned",
+      "body": "Owning a feature end to end taught me to navigate cycles of divergence and convergence more decisively, to share progress proactively, and to tailor the narrative for leadership reviews.\n\nThis project was a close partnership with my PM and engineering counterparts, and it shaped how I work in five ways:"
+    },
+    {
+      "type": "bullets",
+      "heading": "",
+      "items": [
+        "**Balancing cost and user need:** I learned to weigh implementation decisions against both engineering effort and the value to users.",
+        "**Working as one team:** my PM and I ran the abandoned-session survey together, and I co-wrote the follow-on spec with my engineering partner.",
+        "**Understanding the competitive landscape:** studying other recording tools, including Clipchamp, helped frame our decisions about the camera experience.",
+        "**Using data and experimentation:** when the scorecard showed drop-off, I designed targeted experiments and measured their effect, including where results fell short.",
+        "**Technical design craft:** through this and other camera projects, I built depth in writing specs, redlining, and prototyping to communicate design intent."
+      ]
+    }
   ]
 }

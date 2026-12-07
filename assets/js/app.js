@@ -155,7 +155,8 @@ async function renderCase(slug, my) {
   const meta = [['Company', cs.company], ['Role', cs.role], ['Timeline', cs.timeline], ['Team', cs.team], ['Status', cs.status]].filter(m => m[1]);
   const secs = cs.sections || [];
   const body = secs.map((s, i) => {
-    const head = s.heading ? `<h2>${esc(s.heading)}</h2>` : '';
+    const tag = s.level === 3 ? 'h3' : 'h2';
+    const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
     if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
     else if (s.type === 'metrics') b = `<div class="metrics">${(s.metrics || []).map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
@@ -163,11 +164,14 @@ async function renderCase(slug, my) {
     else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'button') b = `${s.body ? paras(s.body) : ''}<p><a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Open')} <span aria-hidden="true">&#8599;</span></a></p>`;
     else if (s.type === 'embed') b = `<figure class="embed"><iframe src="${esc(s.src)}" title="${esc(s.title || s.heading || 'Embedded document')}" loading="lazy" allow="fullscreen"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}${s.link ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the full PDF</a>` : ''}</figcaption>` : ''}</figure>`;
+    else if (s.type === 'prototype') b = `<figure class="proto"><iframe src="${esc(s.src)}" title="${esc(s.title)}" loading="lazy"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+    else if (s.type === 'table') b = `<table class="cs-table"><thead><tr>${s.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((x, k) => `<td data-label="${esc(s.columns[k])}">${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    else if (s.type === 'studies') b = `<div class="studies">${s.items.map(x => `<div class="study"><div class="study-top"><b>${esc(x.value)}</b><span>${esc(x.study)}</span></div><div><h4>What I learned</h4><p>${md(x.learned)}</p></div><div class="study-impact"><h4>Impact</h4><p>${md(x.impact)}</p></div></div>`).join('')}</div>`;
     else if (s.type === 'quote') b = `<blockquote>${esc(s.quote)}${s.attribution ? `<cite>${esc(s.attribution)}</cite>` : ''}</blockquote>`;
     else b = paras(s.body);
     return `<section class="cs-sec" id="s${i}">${head}${b}</section>`;
   }).join('');
-  const toc = secs.map((s, i) => s.heading ? `<button type="button" data-t="s${i}">${esc(s.heading)}</button>` : '').join('');
+  const toc = secs.map((s, i) => s.heading && s.level !== 3 ? `<button type="button" data-t="s${i}">${esc(s.heading)}</button>` : '').join('');
   const feat = featuredList();
   const nextSlug = feat[(feat.indexOf(cs.slug) + 1) % feat.length];
   const n = nextSlug && nextSlug !== cs.slug ? await study(nextSlug) : null;
