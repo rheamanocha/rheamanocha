@@ -14,8 +14,8 @@
   ],
   "cover": {
     "kind": "health",
-    "image": "",
-    "alt": "",
+    "image": "assets/img/health/home-art.svg",
+    "alt": "Illustration of a health roadmap guidebook",
     "hero": "assets/img/health/poster.jpg",
     "heroAlt": "The APHA 2022 poster, \"Women in prison deserve health equity and reproductive justice,\" showing 15 pages from the roadmaps and the project background, approach, product and impact."
   },
