@@ -316,7 +316,9 @@
           }
         ]
       }
-    }
+    },
+    "photoBack": "assets/img/about/machu-picchu.jpg",
+    "photoBackAlt": "Rhea at Machu Picchu"
   },
   "footer": {
     "headline": "Let's talk about AI, enterprise design, or building in code.",

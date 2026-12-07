@@ -37,7 +37,8 @@ function renderHeader(route) {
   const item = (t, h, cls = '', cur = false) => `<a class="${cls}" href="${h}"${cur ? ' aria-current="page"' : ''}>${t}</a>`;
   const home = activeLens ? `#for-${activeLens}` : '#home';
   $('#header').innerHTML = `<div class="wrap bar"><a class="brand" href="${home}">${esc(site.name)}</a>
-    <nav class="nav" aria-label="Main">${item('Work', '#work')}${item('Lab', '#lab', 'hide-s')}${item('About', '#about', '', route === 'about')}
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="sq" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7q3-3 6 0t6 0t6 0"/><path d="M4 13q3-3 6 0t6 0t6 0"/><path d="M4 19q3-3 6 0t6 0t6 0"/></svg><svg class="x" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19"/></svg></button>
+    <nav class="nav" id="menu" aria-label="Main">${item('Work', '#work')}${item('Lab', '#lab', 'hide-s')}${item('About', '#about', '', route === 'about')}
     ${L.linkedin ? `<a class="hide-s" href="${esc(L.linkedin)}" rel="noopener">LinkedIn</a>` : ''}
     ${L.resume ? `<a class="pill" href="${esc(L.resume)}">Resume</a>` : ''}</nav></div>`;
 }
@@ -50,7 +51,7 @@ function renderFooter() {
       ${L.linkedin ? `<a class="btn ${L.email ? 'btn-ghost' : 'btn-primary'}" href="${esc(L.linkedin)}" rel="noopener">Connect on LinkedIn</a>` : ''}
       ${L.resume ? `<a class="btn btn-ghost" href="${esc(L.resume)}">Read my resume</a>` : ''}
     </div>
-    ${L.email ? `<p class="fine">${esc(L.email)}</p>` : ''}
+    ${L.email ? `<p class="fine">${esc(L.email)} <button type="button" class="copy" data-copy="${esc(L.email)}">Copy</button></p>` : ''}
     <p class="fine">${esc(site.footer?.note || '')}</p></div>`;
 }
 
@@ -85,7 +86,7 @@ async function renderHome(my) {
   const prompts = [...(h.prompts || [])].sort((a, b) => (b.slug === f0) - (a.slug === f0));
   const hero = `
   <section class="hero"><div class="wrap hero-grid">
-    <div class="reveal-hero"><h1>${esc(lens.headline || h.headline)}</h1><p class="lede">${md(lens.intro || h.intro)}</p>
+    <div class="reveal-hero"><h1>${esc(lens.headline || h.headline).replace(/together/, '<span class="squig">together<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7q7.250-6 14.500 0t14.500 0t14.500 0t14.500 0t14.500 0t14.500 0t14.500 0t14.500 0"/></svg></span>')}</h1><p class="lede">${md(lens.intro || h.intro)}</p>
     </div>
     <div class="grid-bg"><div class="ask">
       <div class="ask-in"><span class="sp" aria-hidden="true"></span><span class="stack">${prompts.map(p => `<span class="ghost" aria-hidden="true">${esc(p.prompt)}<span class="caret"></span></span>`).join('')}<span><span id="ask-text"></span><span class="caret" aria-hidden="true"></span></span></span></div>
@@ -175,8 +176,8 @@ function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
   <div class="wrap about-hero reveal-hero">
-    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a></p>` : ''}</div>
-    <div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>
+    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a> <button type="button" class="copy" data-copy="${esc(site.links.email)}">Copy</button></p>` : ''}</div>
+    ${a.photo && a.photoBack ? `<button type="button" class="portrait flip" aria-pressed="false" aria-label="Flip the photo"><span class="flip-in"><img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}"><img class="back-face" src="${esc(a.photoBack)}" alt="${esc(a.photoBackAlt || '')}"></span><span class="flip-hint" aria-hidden="true">&#8635; flip me</span></button>` : `<div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>`}
   </div>
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
     <div class="how">${(a.how || []).map(x => `<div><h3>${esc(x.title)}</h3><p>${md(x.text)}</p></div>`).join('')}</div></div></section>
@@ -234,6 +235,7 @@ async function renderCase(slug, my) {
     <div class="cs-cover">${cover(cs, true)}</div>`;
   app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
+    ${cs.catchup ? `<div class="agent"><div class="agent-card" id="agent-card" role="dialog" aria-label="Case study summary" hidden><p class="agent-hi">Here’s the short version:</p><div class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></div><ul aria-live="polite">${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div><button type="button" class="agent-btn" aria-expanded="false" aria-controls="agent-card"><span aria-hidden="true">&#10022;</span> <b>Catch me up</b></button></div>` : ''}
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
   app().querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: 'smooth' })));
@@ -308,3 +310,80 @@ document.addEventListener('click', e => {
   box.querySelectorAll('[data-swap]').forEach(x => x.setAttribute('aria-pressed', x === btn));
   box.querySelectorAll('.swap-panel').forEach((x, k) => { x.hidden = k !== +btn.dataset.swap; });
 });
+
+// phone menu
+const setMenu = open => {
+  const b = document.querySelector('.menu-btn');
+  if (!b) return;
+  b.setAttribute('aria-expanded', open);
+  document.getElementById('menu').classList.toggle('open', open);
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('.menu-btn');
+  setMenu(b ? b.getAttribute('aria-expanded') !== 'true' : false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// "Catch me up": a little corner agent that summarizes the case study
+const setAgent = open => {
+  const btn = document.querySelector('.agent-btn');
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', open);
+  btn.querySelector('b').textContent = open ? 'Close' : 'Catch me up';
+  const card = document.getElementById('agent-card');
+  card.hidden = !open;
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.agent-btn');
+  if (btn) setAgent(btn.getAttribute('aria-expanded') !== 'true');
+  else if (!e.target.closest('.agent')) setAgent(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setAgent(false); });
+
+// photo flip
+document.addEventListener('click', e => {
+  const f = e.target.closest('.flip');
+  if (f) f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true');
+});
+
+// copy email, with a little confetti
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { btn.textContent = 'Press and hold the email to copy'; return; }
+  btn.textContent = 'Copied, talk soon!';
+  setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = btn.getBoundingClientRect();
+  const colors = ['#2B50FF', '#FFD84D', '#D8726F', '#E0E3F6'];
+  for (let i = 0; i < 26; i++) {
+    const bit = document.createElement('i');
+    bit.className = 'confetti';
+    bit.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top}px;background:${colors[i % 4]}`;
+    document.body.append(bit);
+    const x = (Math.random() - .5) * 220, up = 50 + Math.random() * 90;
+    bit.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${x * .6}px,${-up}px) rotate(180deg)`, offset: .4 }, { transform: `translate(${x}px,70px) rotate(420deg)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'ease-out' }).onfinish = () => bit.remove();
+  }
+});
+
+// stats count up the first time they scroll into view
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, full = el.textContent;
+    const m = full.match(/^(\D*)(\d+(?:\.\d+)?)(\D*)$/);
+    if (!m || +m[2] < 2) return;
+    const dec = (m[2].split('.')[1] || '').length, t0 = performance.now();
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / 1100);
+      el.textContent = k < 1 ? m[1] + (+m[2] * (1 - (1 - k) ** 3)).toFixed(dec) + m[3] : full;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: .8 });
+  const watch = () => document.querySelectorAll('.metric b:not([data-n]),.bt-stat b:not([data-n]),.study-top b:not([data-n])').forEach(el => { el.dataset.n = 1; io.observe(el); });
+  new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+  watch();
+})();
