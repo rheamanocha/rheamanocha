@@ -22,8 +22,8 @@
       "stat": "What changed?",
       "label": "Answered in a short summary, without rereading everything",
       "kicker": "The question",
-      "shot": "assets/img/catchup/summary.jpg",
-      "shotAlt": "Close-up of the summary of recent changes"
+      "shot": "assets/img/catchup/home-art.svg",
+      "shotAlt": "Illustration of a document with a summary of changes"
     }
   },
   "draft": false,
@@ -47,11 +47,10 @@
     {
       "type": "text",
       "heading": "The problem",
-      "body": "Coming back to a busy shared document, it’s hard to work out what changed and why it matters. Earlier catch-up experiences listed comment activity and edits, but gave little context, were often empty, and didn’t help people decide what to focus on. People had to piece the story together from version history and comment threads."
+      "body": "Coming back to a busy shared document, it’s hard to work out what changed and why it matters. Existing surfaces, such as the Catch Up flyout, didn’t share enough about what had changed. They focused mainly on comment activity, not actual changes to the document, so people had to piece the story together themselves."
     },
     {
       "type": "linkedin",
-      "heading": "Launch video",
       "src": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508896584072482818",
       "title": "LinkedIn post with the Catch Up marketing video"
     },
@@ -191,6 +190,15 @@
         "**Pivots are easier when research is portable.** Principles from one surface carried straight into the next.",
         "**Clear structure beats clever prose** in AI output.",
         "**Bring artifacts, not opinions.** Prototypes and specs move decisions forward."
+      ]
+    },
+    {
+      "type": "bullets",
+      "heading": "Next steps",
+      "items": [
+        "**One coherent catch-up:** make the job feel consistent across Word, Excel, and PowerPoint.",
+        "**Faster action:** help people move from knowing what changed to doing something about it.",
+        "**Connected Copilot skills:** let a catch-up lead straight into other things Copilot can do."
       ]
     }
   ]
