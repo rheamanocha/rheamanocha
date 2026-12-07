@@ -15,7 +15,13 @@
   "cover": {
     "kind": "catchup",
     "image": "assets/img/catchup/home-art.svg",
-    "alt": "Illustration of a document with highlighted changes and a catch-up summary"
+    "alt": "Illustration of a document with highlighted changes and a catch-up summary",
+    "bento": {
+      "wide": "assets/img/catchup/home-art.svg",
+      "wideAlt": "Illustration of a document with highlighted changes and a summary",
+      "stat": "3",
+      "label": "apps: Word, Excel, and PowerPoint"
+    }
   },
   "draft": true,
   "sections": [

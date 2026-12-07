@@ -178,10 +178,18 @@ async function renderCase(slug, my) {
   const nextSlug = feat[(feat.indexOf(cs.slug) + 1) % feat.length];
   const n = nextSlug && nextSlug !== cs.slug ? await study(nextSlug) : null;
   if (my !== runId) return;
-  app().innerHTML = `<div class="wrap"><div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
+  const bt = cs.cover?.bento;
+  const metaList = `<dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const head = bt ? `<div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
+    <div class="bento${bt.shot ? '' : ' no-shot'}"><div class="bt bt-title"><h1>${esc(cs.title)}</h1><p>${esc(cs.summary)}</p></div>
+    <div class="bt bt-wide"><img src="${esc(bt.wide)}" alt="${esc(bt.wideAlt)}"></div>
+    ${bt.shot ? `<div class="bt bt-shot"><img src="${esc(bt.shot)}" alt="${esc(bt.shotAlt)}"></div>` : ''}
+    <div class="bt bt-stat"><b>${esc(bt.stat)}</b><span>${esc(bt.label)}</span></div></div>
+    ${metaList}</div>` : `<div class="cs-head reveal-hero"><a class="back" href="#work">Back to my work</a>
     <h1>${esc(cs.title)}</h1><p class="cs-sum">${esc(cs.summary)}</p>
-    <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
-    <div class="cs-cover">${cover(cs, true)}</div>
+    ${metaList}</div>
+    <div class="cs-cover">${cover(cs, true)}</div>`;
+  app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;

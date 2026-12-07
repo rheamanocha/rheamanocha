@@ -15,7 +15,15 @@
     "image": "assets/img/gather/home-art.svg",
     "alt": "Illustration of replies from four people collected into one tracked list",
     "hero": "assets/img/gather/keynote.jpg",
-    "heroAlt": "Gather on the keynote screen at Microsoft Ignite"
+    "heroAlt": "Gather on the keynote screen at Microsoft Ignite",
+    "bento": {
+      "wide": "assets/img/gather/keynote.jpg",
+      "wideAlt": "Gather on the keynote screen at Microsoft Ignite",
+      "shot": "assets/img/gather/bento-card.jpg",
+      "shotAlt": "A Gather follow-up card in Teams",
+      "stat": "22",
+      "label": "research sessions on the agent prototype"
+    }
   },
   "draft": false,
   "sections": [
