@@ -17,11 +17,13 @@
     "image": "assets/img/catchup/home-art.svg",
     "alt": "Illustration of a document with highlighted changes and a catch-up summary",
     "bento": {
-      "wide": "assets/img/catchup/home-art.svg",
-      "wideAlt": "Illustration of a document with highlighted changes and a summary",
+      "wide": "assets/img/catchup/word-wide.jpg",
+      "wideAlt": "Catch Up summary in Copilot Chat beside document comments",
       "stat": "What changed?",
       "label": "Answered in a short summary, without rereading everything",
-      "kicker": "The question"
+      "kicker": "The question",
+      "shot": "assets/img/catchup/summary.jpg",
+      "shotAlt": "Close-up of the summary of recent changes"
     }
   },
   "draft": false,
@@ -30,6 +32,17 @@
       "type": "text",
       "heading": "Overview",
       "body": "Catch Up in Microsoft 365 Copilot helps people see what changed in a shared Word document since they last looked: who changed what, which conversations are still open, and what needs their attention.\n\nI set the UX vision, led a pivot to a chat-based experience, wrote the design spec engineering built from, and led and shaped the research behind it."
+    },
+    {
+      "type": "gallery",
+      "wide": true,
+      "items": [
+        {
+          "image": "assets/img/catchup/word-full.jpg",
+          "alt": "Word for the web with Catch Up open in Copilot Chat",
+          "caption": "Catch Up in Copilot Chat, beside the document"
+        }
+      ]
     },
     {
       "type": "text",
@@ -131,6 +144,17 @@
           "Being clear about scope builds trust"
         ]
       ]
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "image": "assets/img/catchup/summary.jpg",
+          "alt": "Summary panel with Comments and Content updates sections",
+          "caption": "Scannable sections, names on every change, and links back into the document"
+        }
+      ],
+      "wide": true
     },
     {
       "type": "text",
