@@ -549,3 +549,7 @@ figure:has(img[src*="/ds-"]){max-width:420px}
 
 /* case study: no side list, centred content */
 .cs-body{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto}
+
+/* demo video */
+.vid{margin:24px 0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fff}
