@@ -34,25 +34,14 @@
       "body": "Catch Up in Microsoft 365 Copilot helps people see what changed in a shared Word document since they last looked: who changed what, which conversations are still open, and what needs their attention.\n\nI set the UX vision, led a pivot to a chat-based experience, wrote the design spec engineering built from, and led and shaped the research behind it."
     },
     {
-      "type": "gallery",
-      "wide": true,
-      "items": [
-        {
-          "image": "assets/img/catchup/word-full.jpg",
-          "alt": "Word for the web with Catch Up open in Copilot Chat",
-          "caption": "Catch Up in Copilot Chat, beside the document"
-        }
-      ]
+      "type": "linkedin",
+      "src": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508896584072482818",
+      "title": "LinkedIn post with the Catch Up marketing video"
     },
     {
       "type": "text",
       "heading": "The problem",
       "body": "Coming back to a busy shared document, it’s hard to work out what changed and why it matters. Existing surfaces, such as the Catch Up flyout, didn’t share enough about what had changed. They focused mainly on comment activity, not actual changes to the document, so people had to piece the story together themselves."
-    },
-    {
-      "type": "linkedin",
-      "src": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508896584072482818",
-      "title": "LinkedIn post with the Catch Up marketing video"
     },
     {
       "type": "bullets",
@@ -189,6 +178,17 @@
       "type": "text",
       "heading": "Delivery",
       "body": "I designed the first version end to end, wrote the spec engineering implemented, and set up internal dogfooding. I also co-owned experiments to make catch-up richer, and started a weekly design and engineering sync."
+    },
+    {
+      "type": "gallery",
+      "wide": true,
+      "items": [
+        {
+          "image": "assets/img/catchup/word-full.jpg",
+          "alt": "Word for the web with Catch Up open in Copilot Chat",
+          "caption": "Catch Up in Copilot Chat, beside the document"
+        }
+      ]
     },
     {
       "type": "bullets",
