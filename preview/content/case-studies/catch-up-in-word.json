@@ -111,24 +111,32 @@
       "body": "As business priorities shifted, and with feedback from leadership, we took what we had learned and focused on an agentic Catch Up skill in Copilot Chat. It covers document changes, comments, tasks, and mentions, and it surfaces what’s relevant to you."
     },
     {
-      "type": "bullets",
+      "type": "annotated",
       "heading": "From raw text to a summary you can scan",
-      "items": [
-        "**Sections** organize what changed, so people can jump to what they care about.",
-        "**Citations** link each item back to the document, which builds trust.",
-        "**A consistent item structure** gives just enough information, with no extra reading."
-      ]
-    },
-    {
-      "type": "gallery",
-      "items": [
+      "image": "assets/img/catchup/summary.jpg",
+      "alt": "Catch Up summary in Copilot Chat with numbered notes",
+      "notes": [
         {
-          "image": "assets/img/catchup/summary.jpg",
-          "alt": "Summary panel with Comments and Content updates sections",
-          "caption": "Scannable sections, names on every change, and links back into the document"
+          "x": 62,
+          "y": 22,
+          "text": "**Since your last visit:** the summary is anchored to you, not a date range."
+        },
+        {
+          "x": 32,
+          "y": 29,
+          "text": "**Sections** organize what changed, so you can jump to what you care about."
+        },
+        {
+          "x": 94,
+          "y": 39,
+          "text": "**A consistent item structure** says who did what, with just enough detail."
+        },
+        {
+          "x": 53,
+          "y": 45,
+          "text": "**Citations** link back to the document, which builds trust."
         }
-      ],
-      "wide": true
+      ]
     },
     {
       "type": "text",
