@@ -6,9 +6,11 @@
   const whenSeen = (n, fn) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: .6 }).observe(n);
 
   const tag = el('cursor-tag', 'open me'); tag.setAttribute('aria-hidden', 'true'); document.body.append(tag);
+  const labels = { 'catch-up-in-word': 'catch me up', 'gather-agent': 'gather round', 'stream-screen-recording': 'hit record', 'health-navigation': 'flip through' };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.addEventListener('pointermove', e => {
       const on = e.target.closest && e.target.closest('#app a[href*="#case-"]');
+      if (on) tag.textContent = labels[(on.getAttribute('href').match(/#case-([a-z0-9-]+)/) || [])[1]] || 'open me';
       tag.classList.toggle('on', !!on);
       tag.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 14}px) rotate(-4deg)`;
     });
