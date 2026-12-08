@@ -81,7 +81,8 @@
           "Co-created",
           "A shared model of how catch-up should differ by role"
         ]
-      ]
+      ],
+      "stack": true
     },
     {
       "type": "bullets",
@@ -93,7 +94,8 @@
         "**Meaning matters:** people want who did what by default, and care more about decisions than formatting changes.",
         "**Context has a limit:** mixing in information from outside the document can tip from helpful to overwhelming."
       ],
-      "level": 3
+      "level": 3,
+      "stack": true
     },
     {
       "type": "table",
