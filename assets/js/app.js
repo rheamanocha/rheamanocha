@@ -200,6 +200,27 @@ function renderAbout() {
     ${(a.outsideCards || []).length ? stickers(a.outsideCards) : `<div style="max-width:680px">${paras(a.outside)}</div>`}</div></section>`;
 }
 
+const deck = (cards, label) => `<div class="deck" role="group" aria-roledescription="carousel" aria-label="${esc(label || 'Cards')}">
+  <div class="deck-cards">${cards.map((c, i) => `<div class="deck-card" data-pos="${Math.min(i, 3)}"${i ? ' inert' : ''}>${c}</div>`).join('')}</div>
+  <div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous card">&larr;</button><span aria-live="polite">1 of ${cards.length}</span><button type="button" data-d="1" aria-label="Next card">&rarr;</button></div></div>`;
+
+function initDecks() {
+  app().querySelectorAll('.deck').forEach(d => {
+    const cards = [...d.querySelectorAll('.deck-card')], n = cards.length;
+    let at = 0, x0 = null, swiped = false;
+    const go = step => {
+      at = (at + step + n) % n;
+      cards.forEach((c, i) => { const pos = (i - at + n) % n; c.dataset.pos = Math.min(pos, 3); c.inert = pos !== 0; });
+      d.querySelector('.deck-nav span').textContent = `${at + 1} of ${n}`;
+    };
+    d.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => go(+b.dataset.d)));
+    const box = d.querySelector('.deck-cards');
+    box.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
+    box.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); } });
+    box.addEventListener('click', () => { if (!swiped) go(1); });
+  });
+}
+
 async function renderCase(slug, my) {
   const missing = `<div class="wrap" style="padding:80px 28px"><h1>That project isn't here</h1><p><a href="#work">Back to my work</a></p></div>`;
   if (!/^[a-z0-9-]+$/.test(slug)) { app().innerHTML = missing; return; }
@@ -213,7 +234,10 @@ async function renderCase(slug, my) {
     const tag = s.level === 3 ? 'h3' : 'h2';
     const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
-    if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
+    if (s.stack && (s.type === 'table' || s.type === 'bullets')) b = deck(s.type === 'table'
+      ? s.rows.map(r => `<h4>${md(r[0])}</h4>${r.slice(1).map((x, k) => `<p><small>${esc(s.columns[k + 1])}</small>${md(x)}</p>`).join('')}`)
+      : s.items.map(x => { const m = x.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/); return m ? `<h4>${md(m[1])}</h4><p>${md(m[2].charAt(0).toUpperCase() + m[2].slice(1))}</p>` : `<p>${md(x)}</p>`; }), s.heading);
+    else if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
     else if (s.type === 'metrics') b = `${s.body ? paras(s.body) : ''}<div class="metrics">${(s.metrics || []).map(m => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>`;
     else if (s.type === 'image') b = `<figure><div class="shot">${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.caption || '')}">` : 'Add a screenshot or prototype here'}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'gallery') b = `${s.body ? paras(s.body) : ''}<figure><div class="gallery${s.wide ? ' wide' : ''}">${(s.items || []).map(x => `<div class="g-item"><img src="${esc(x.image)}" alt="${esc(x.alt || x.caption || '')}" loading="lazy">${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</div>`).join('')}</div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
@@ -250,6 +274,7 @@ async function renderCase(slug, my) {
     ${cs.catchup ? `<div class="agent"><div class="agent-card" id="agent-card" role="dialog" aria-label="Case study summary" hidden><p class="agent-hi">Here’s the short version:</p><div class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></div><ul aria-live="polite">${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div><button type="button" class="agent-btn" aria-expanded="false" aria-controls="agent-card"><span aria-hidden="true">&#10022;</span> <b>Catch me up</b></button></div>` : ''}
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
+  initDecks();
   app().querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: 'smooth' })));
 }
 
