@@ -109,13 +109,13 @@
     {
       "type": "text",
       "heading": "First release",
-      "body": "Many people were new to AI at the time, so Copilot Actions gave them a scaffold: ready-made prompts that structured a workflow and could run as recurring tasks. Gather helped them collect information from large groups. They filled in the blanks, previewed the plan, and the work then happened in Teams.\n\nI owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+      "body": "Many people were new to AI at the time, so Copilot Actions gave them a scaffold: ready-made prompts that structured a workflow and could run as recurring tasks. Gather helped them collect information from large groups. They filled in the blanks, previewed the plan, and the work then happened in Teams. Research feedback also led us to rework how the bot identifies itself in Teams, to help build trust.\n\nI owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
     },
     {
       "type": "prototype",
       "src": "prototypes/gather-flow.html",
       "title": "Clickable Gather first release prototype",
-      "caption": "Try the first release: tap the highlighted spot to move through it."
+      "caption": "Tap the highlighted spot to go from setup to Teams, then through how the bot’s identity evolved."
     },
     {
       "type": "gallery",
