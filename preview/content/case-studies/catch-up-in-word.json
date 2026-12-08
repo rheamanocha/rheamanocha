@@ -100,6 +100,47 @@
       "body": "When I joined, the task was to reconcile our catch-up surfaces and improve the flyout. It mostly said that someone had left a comment, which duplicated the comments tab without adding context.\n\nI explored different ways to organize it, then took them through several rounds of concept testing and customer sessions."
     },
     {
+      "type": "toggle",
+      "views": [
+        {
+          "label": "Before",
+          "image": "assets/img/catchup/concept-before.jpg",
+          "alt": "Catch Up before: No comment activity for you, and a link to version history for edits.",
+          "note": "No comment activity for you, and a link to version history for edits."
+        },
+        {
+          "label": "Simple list",
+          "image": "assets/img/catchup/concept-flyout.jpg",
+          "alt": "Catch Up simple list: One list of comments, mentions, edits, and tasks, with a line of context each.",
+          "note": "One list of comments, mentions, edits, and tasks, with a line of context each."
+        },
+        {
+          "label": "At a glance",
+          "image": "assets/img/catchup/concept-glance.jpg",
+          "alt": "Catch Up at a glance: Counts up top to filter by contributors, edits, mentions, and comments.",
+          "note": "Counts up top to filter by contributors, edits, mentions, and comments."
+        },
+        {
+          "label": "Tabs",
+          "image": "assets/img/catchup/concept-tabs.jpg",
+          "alt": "Catch Up tabs: Separate views, including related activity from Teams and Outlook.",
+          "note": "Separate views, including related activity from Teams and Outlook."
+        },
+        {
+          "label": "Side pane",
+          "image": "assets/img/catchup/concept-pane.jpg",
+          "alt": "Catch Up side pane: Prioritized cards with a reason they matter and a next action.",
+          "note": "Prioritized cards with a reason they matter and a next action."
+        },
+        {
+          "label": "In context",
+          "image": "assets/img/catchup/concept-context.jpg",
+          "alt": "Catch Up in context: Step through changes right where they happened in the document.",
+          "note": "Step through changes right where they happened in the document."
+        }
+      ]
+    },
+    {
       "type": "prototype",
       "src": "prototypes/catch-up-flyout.html",
       "title": "Clickable Catch Up flyout exploration",
