@@ -198,15 +198,6 @@
     },
     {
       "type": "bullets",
-      "heading": "What I learned",
-      "items": [
-        "**Pivots are easier when research is portable.** Principles from one surface carried straight into the next.",
-        "**Clear structure beats clever prose** in AI output.",
-        "**Bring artifacts, not opinions.** Prototypes and specs move decisions forward."
-      ]
-    },
-    {
-      "type": "bullets",
       "heading": "Next steps",
       "items": [
         "**One coherent catch-up:** make the job feel consistent across Word, Excel, and PowerPoint.",
