@@ -215,7 +215,7 @@ const deck = (cards, label) => `<div class="deck" role="group" aria-roledescript
 // desktop: prototypes and detailed screens break out wide, and the contents list steps aside
 let wideWatch = null;
 function sizeWide() {
-  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"]), .shots:has(img[src*="/ds-"])').forEach(f => {
+  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"]), figure:has(img[src*="/ds-"])').forEach(f => {
     f.classList.add('wide-out');
     f.style.width = f.style.marginLeft = '';
     const title = f.querySelector('img[src*="identity-crop"]') && f.closest('section').querySelector('h2, h3');
@@ -285,7 +285,7 @@ async function renderCase(slug, my) {
     const tag = s.level === 3 ? 'h3' : 'h2';
     const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
-    if (s.type === 'annotated') b = `${s.body ? paras(s.body) : ''}<div class="anno"><div class="anno-img"><img src="${esc(s.image)}" alt="${esc(s.alt)}" loading="lazy">${s.notes.map((n, k) => `<span class="pin" style="left:${+n.x}%;top:${+n.y}%" aria-hidden="true">${k + 1}</span>`).join('')}</div><ol>${s.notes.map(n => `<li><span>${md(n.text)}</span></li>`).join('')}</ol></div>`;
+    if (s.type === 'annotated') b = `${s.body ? paras(s.body) : ''}<div class="anno"><div class="anno-img"><img src="${esc(s.image)}" alt="${esc(s.alt)}" loading="lazy">${s.notes.map((n, k) => `<span class="pin" style="left:${+n.x}%;top:${+n.y}%" aria-hidden="true">${k + 1}</span>`).join('')}</div><ol>${s.notes.map(n => `<li class="${n.side === 'l' ? 'co-l' : 'co-r'}" style="--x:${+n.x};--y:${+n.y}%"><span>${md(n.text)}</span></li>`).join('')}</ol></div>`;
     else if (s.type === 'iconrow') b = `<ul class="iconrow">${s.items.map(x => `<li><span class="ir-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ROW_ICONS[x.icon] || ''}</svg></span><b>${esc(x.title)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>`;
     else if (s.stack && (s.type === 'table' || s.type === 'bullets')) b = deck(s.type === 'table'
       ? s.rows.map(r => `<h4>${md(r[0])}</h4>${r.slice(1).map((x, k) => `<p><small>${esc(s.columns[k + 1])}</small>${md(x)}</p>`).join('')}`)
