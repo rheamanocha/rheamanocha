@@ -138,6 +138,29 @@
       "level": 3
     },
     {
+      "type": "toggle",
+      "views": [
+        {
+          "label": "The system",
+          "image": "assets/img/gather/ds-overview.jpg",
+          "alt": "Overview of the Gather design system file",
+          "note": "Components, full conversations, message types, and explorations in one place."
+        },
+        {
+          "label": "Building blocks",
+          "image": "assets/img/gather/ds-pieces.jpg",
+          "alt": "Gather icons, headers, footers, and Teams sidebars",
+          "note": "Icons, headers, footers, and Teams sidebars."
+        },
+        {
+          "label": "Conversations",
+          "image": "assets/img/gather/ds-conversations.jpg",
+          "alt": "Teams conversation components",
+          "note": "Reusable Teams message groups for different scenarios."
+        }
+      ]
+    },
+    {
       "type": "text",
       "heading": "From first release to agent",
       "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear."
