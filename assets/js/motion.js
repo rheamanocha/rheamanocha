@@ -20,7 +20,7 @@
   const scenes = {
     'catch-up-in-word': ['catch', 'A busy document with comments and edits turns into a short summary',
       '<div class="m-doc">' + '<i></i>'.repeat(7) + '<b class="c1">3 comments</b><b class="c2">Edited</b><b class="c3">@you</b></div><div class="m-sum"><strong>&#10022; Here’s what changed</strong><i></i><i></i><i></i></div>'],
-    'stream-screen-recording': ['record', 'A mock screen share where the presenter moves their camera bubble out of the way of a chart',
+    'stream-screen-recording': ['record', 'A mock screen share where the presenter moves their camera out of the way of a chart and changes its shape',
       '<div class="m-screen"><i></i><i></i><div class="m-bars"><u></u><u></u><u></u></div><div class="m-cam"><span></span></div></div>']
   };
 
@@ -43,8 +43,18 @@
       if (still) box.classList.add('go');
       else whenSeen(box, () => {
         // loop: before, after, repeat
-        const step = () => { if (box.isConnected) setTimeout(step, box.classList.toggle('go') ? 3200 : 2200); };
-        setTimeout(step, 700);
+        const cam = box.querySelector('.m-cam');
+        // camera: shift left, try each shape there, then head back
+        const frames = [[true, 'circle'], [true, 'square'], [true, 'cutout'], [true, 'star'], [false, 'circle']];
+        let n = 0;
+        const step = () => {
+          if (!box.isConnected) return;
+          if (!cam) return setTimeout(step, box.classList.toggle('go') ? 3200 : 2200);
+          const [left, shape] = frames[n++ % frames.length];
+          box.classList.toggle('go', left); cam.dataset.shape = shape;
+          setTimeout(step, 1700);
+        };
+        setTimeout(step, cam ? 1400 : 700);
       });
     }
   }
