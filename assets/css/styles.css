@@ -494,3 +494,10 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .shots figcaption{min-height:112px;padding:12px 48px 0}
 .shots .deck-nav{top:auto;bottom:38px;left:0;right:0}
 .shots .deck-nav button{width:36px;height:36px;background:#2F5BEA;color:#fff;border:0;box-shadow:none}
+
+.proto iframe[src*="gather-flow"]{aspect-ratio:auto;height:420px}
+@supports (height:1cqw){.proto:has(iframe[src*="gather-flow"]){container-type:inline-size}.proto iframe[src*="gather-flow"]{height:calc(56.7cqw + 70px)}}
+
+/* Gather identity stills: whole window, no crop */
+.shot:has(img[src*="identity-"]){aspect-ratio:auto;height:auto;min-height:0;padding:0;background:none}
+.shot img[src*="identity-"]{width:100%;height:auto;max-height:none;object-fit:contain;display:block}

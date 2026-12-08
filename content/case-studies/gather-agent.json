@@ -99,6 +99,7 @@
       "level": 3,
       "stack": true,
       "items": [
+        "**Meet people where they work:** requests needed to show up where teams already talk. Email often got lost as work moved to chat, so we were building a bot to live in Teams and simplify managing requests for people like executive admins.",
         "**One-to-one works better:** messages were easier to find than group chat requests, felt less like spam, and protected privacy. So Gather messages each person individually.",
         "**Show the plan first:** people wanted to know what would happen after they hit send. They now preview the plan and the exact message before approving.",
         "**Say when reminders go:** people didn’t assume reminders would be sent. Gather tells them they will be, and when.",
@@ -108,7 +109,30 @@
     {
       "type": "text",
       "heading": "First release",
-      "body": "I owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+      "body": "Many people were new to AI at the time, so Copilot Actions gave them a scaffold: ready-made prompts that structured a workflow and could run as recurring tasks. Gather helped them collect information from large groups. They filled in the blanks, previewed the plan, and the work then happened in Teams.\n\nI owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+    },
+    {
+      "type": "prototype",
+      "src": "prototypes/gather-flow.html",
+      "title": "Clickable Gather first release prototype",
+      "caption": "Try the first release: tap the highlighted spot to move through it."
+    },
+    {
+      "type": "image",
+      "heading": "Building trust in the bot’s identity",
+      "level": 3,
+      "image": "assets/img/gather/identity-1.jpg",
+      "caption": "Phase 1: every message comes from a bot, named “[Creator] via Gather.”"
+    },
+    {
+      "type": "image",
+      "image": "assets/img/gather/identity-2.jpg",
+      "caption": "Phase 2: the first message comes from the person, then Gather introduces itself and follows up."
+    },
+    {
+      "type": "image",
+      "image": "assets/img/gather/identity-3.jpg",
+      "caption": "Phase 3: follow-ups read “Gather on behalf of” the person."
     },
     {
       "type": "gallery",
@@ -134,6 +158,12 @@
       "type": "text",
       "heading": "From first release to agent",
       "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear."
+    },
+    {
+      "type": "embed",
+      "title": "Agentic Gather prototype in Figma",
+      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=728%3A75555&show-proto-sidebar=1&page-id=3%3A8812&embed-host=share",
+      "caption": "My vision prototype for the agentic version of Gather. Click through it."
     },
     {
       "type": "table",
