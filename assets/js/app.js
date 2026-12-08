@@ -325,7 +325,7 @@ async function renderCase(slug, my) {
   app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
     ${cs.catchup ? `<div class="agent"><div class="agent-card" id="agent-card" role="dialog" aria-label="Case study summary" hidden><p class="agent-hi">Here’s the short version:</p><div class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></div><ul aria-live="polite">${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div><button type="button" class="agent-btn" aria-expanded="false" aria-controls="agent-card"><span aria-hidden="true">&#10022;</span> <b>Catch me up</b></button></div>` : ''}
-    <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
+    <div class="cs-body"><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
   initDecks();
   initWide();
