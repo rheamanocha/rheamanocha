@@ -105,8 +105,8 @@
         {
           "label": "Before",
           "image": "assets/img/catchup/concept-before.jpg",
-          "alt": "Catch Up before: No comment activity for you, and a link to version history for edits.",
-          "note": "No comment activity for you, and a link to version history for edits."
+          "alt": "Catch Up before: The flyout was often empty, and it only surfaced comment activity.",
+          "note": "The flyout was often empty, and it only surfaced comment activity."
         },
         {
           "label": "Simple list",
