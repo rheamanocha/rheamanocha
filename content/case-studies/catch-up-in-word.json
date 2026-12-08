@@ -53,36 +53,30 @@
       ]
     },
     {
-      "type": "table",
+      "type": "iconrow",
       "heading": "Research",
-      "columns": [
-        "Study",
-        "My part",
-        "What it drove"
-      ],
-      "rows": [
-        [
-          "Concept testing: 9 interviews across industries",
-          "Set up the study, wrote the guide, ran sessions, and synthesized with AI tools",
-          "Design principles and direction for the next version"
-        ],
-        [
-          "Customer co-development sessions",
-          "Led one session and designed prototypes for another",
-          "Structured output, and keeping “catch up” separate from “take action”"
-        ],
-        [
-          "Prompt-wording survey: 30 participants",
-          "Co-led with my PM",
-          "Suggested prompt wording, then tested in live experiments"
-        ],
-        [
-          "Role and context framework",
-          "Co-created",
-          "A shared model of how catch-up should differ by role"
-        ]
-      ],
-      "stack": true
+      "items": [
+        {
+          "icon": "chat",
+          "title": "Concept testing",
+          "text": "9 interviews across industries"
+        },
+        {
+          "icon": "people",
+          "title": "Co-development",
+          "text": "Working sessions with customers"
+        },
+        {
+          "icon": "survey",
+          "title": "Prompt survey",
+          "text": "30 participants on wording"
+        },
+        {
+          "icon": "layers",
+          "title": "Role framework",
+          "text": "How catch-up differs by role"
+        }
+      ]
     },
     {
       "type": "bullets",
@@ -200,15 +194,6 @@
         "Research and design principles shaped product plans and the move to a chat-based experience.",
         "The role matrix and the “catch up, then act” model now guide how partner teams think about the space.",
         "Prototypes, specs, and regular syncs kept design, PM, and engineering aligned."
-      ]
-    },
-    {
-      "type": "bullets",
-      "heading": "What I learned",
-      "items": [
-        "**Pivots are easier when research is portable.** Principles from one surface carried straight into the next.",
-        "**Clear structure beats clever prose** in AI output.",
-        "**Bring artifacts, not opinions.** Prototypes and specs move decisions forward."
       ]
     },
     {
