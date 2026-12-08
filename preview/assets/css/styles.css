@@ -407,3 +407,18 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .m-cam span::after{top:40px;width:44px;height:44px}
 .scene-record.go .m-cam{right:calc(100% - 88px)}
 .portrait,.portrait.flip{aspect-ratio:3/4}
+
+/* pillars: tap to expand */
+#strengths{padding-block:28px}
+details.pillar{display:block;padding:0}
+.pillar summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;list-style:none}
+.pillar summary::-webkit-details-marker{display:none}
+.pillar summary h3{margin:0;font-size:clamp(1.3rem,2.4vw,1.9rem)}
+.plus{flex:none;width:36px;height:36px;border-radius:50%;background:#2F5BEA;position:relative;transition:transform .25s}
+.plus::before,.plus::after{content:"";position:absolute;left:11px;right:11px;top:17px;height:2px;border-radius:2px;background:#fff}
+.plus::after{transform:rotate(90deg)}
+.pillar[open] .plus{transform:rotate(45deg)}
+.pillar-body{max-width:62ch;padding-bottom:26px}
+.pillar[open] .pillar-body{animation:pillin .3s ease}
+@keyframes pillin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.plus,.pillar[open] .pillar-body{transition:none;animation:none}}
