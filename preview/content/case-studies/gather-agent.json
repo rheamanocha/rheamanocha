@@ -152,8 +152,7 @@
     {
       "type": "embed",
       "title": "Agentic Gather prototype in Figma",
-      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=728%3A75555&show-proto-sidebar=1&page-id=3%3A8812&embed-host=share",
-      "caption": "My vision prototype for the agentic version of Gather. Click through it."
+      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=728%3A75555&show-proto-sidebar=1&page-id=3%3A8812&embed-host=share"
     },
     {
       "type": "gallery",
@@ -178,41 +177,17 @@
       ]
     },
     {
-      "type": "table",
+      "type": "bullets",
       "heading": "Key design decisions",
-      "columns": [
-        "Decision",
-        "Why"
-      ],
-      "rows": [
-        [
-          "Bring Gather into Copilot chat",
-          "Create and manage requests in natural language"
-        ],
-        [
-          "Send requests as the person asking",
-          "People respond to colleagues they know"
-        ],
-        [
-          "Preview the plan and exact message",
-          "It goes out in the requester’s name, so they approve it"
-        ],
-        [
-          "Message people individually",
-          "Better response, more privacy, less noise"
-        ],
-        [
-          "Adaptive reminders",
-          "Fixed schedules led to weaker response"
-        ],
-        [
-          "Conversational replies",
-          "Richer answers without lost work"
-        ],
-        [
-          "Two request types: collect information and request action",
-          "Covers gathering input and prompting people to act"
-        ]
+      "stack": true,
+      "items": [
+        "**Bring Gather into Copilot chat:** create and manage requests in natural language.",
+        "**Send requests as the person asking:** people respond to colleagues they know.",
+        "**Preview the plan and exact message:** it goes out in the requester’s name, so they approve it.",
+        "**Message people individually:** better response, more privacy, less noise.",
+        "**Adaptive reminders:** fixed schedules led to weaker response.",
+        "**Conversational replies:** richer answers without lost work.",
+        "**Two request types: collect information and request action:** covers gathering input and prompting people to act."
       ]
     },
     {
