@@ -35,7 +35,13 @@
     if (s && !root.querySelector('.scene')) {
       const box = el('scene scene-' + s[0], s[2]); box.setAttribute('role', 'img'); box.setAttribute('aria-label', s[1]);
       head.after(box);
-      if (still) box.classList.add('go'); else whenSeen(box, () => setTimeout(() => box.classList.add('go'), 700));
+      if (still) box.classList.add('go');
+      else if (s[0] === 'catch') whenSeen(box, () => {
+        // loop: messy document, summary, repeat
+        const step = () => { if (box.isConnected) setTimeout(step, box.classList.toggle('go') ? 3200 : 2200); };
+        setTimeout(step, 700);
+      });
+      else whenSeen(box, () => setTimeout(() => box.classList.add('go'), 700));
     }
   }
   new MutationObserver(enhance).observe(root, { childList: true });
