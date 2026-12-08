@@ -553,3 +553,12 @@ figure:has(img[src*="/ds-"]){max-width:420px}
 /* demo video */
 .vid{margin:24px 0}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fff}
+
+/* camera shapes */
+.m-cam{transition:right 1.2s cubic-bezier(.6,-.2,.3,1.2),border-radius .5s,background-color .5s,border-color .5s,box-shadow .5s}
+.m-cam[data-shape="square"]{border-radius:14px}
+.m-cam[data-shape="cutout"]{border-radius:0;border-color:transparent;background:transparent;box-shadow:none}
+.m-cam[data-shape="star"]{width:96px;height:96px;bottom:6px;border:0;border-radius:0;background:var(--sun);box-shadow:none;clip-path:polygon(50% 0,64% 31%,100% 36%,75% 62%,82% 100%,50% 82%,18% 100%,25% 62%,0 36%,36% 31%)}
+.m-cam[data-shape="star"] span::before{top:27px;width:20px;height:20px}
+.m-cam[data-shape="star"] span::after{top:51px;width:40px;height:40px}
+.scene-record.go .m-cam[data-shape="star"]{right:calc(100% - 106px)}
