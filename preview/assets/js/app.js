@@ -81,7 +81,7 @@ async function renderHome(my) {
   const h = site.hero || {}, L = site.links || {};
   const featured = featuredList();
   const allPillars = site.pillars || [];
-  const pillars = (lens.pillarOrder || allPillars.map((_, i) => i)).map(i => allPillars[i]).filter(Boolean);
+  const pillars = [...new Set([...(lens.pillarOrder || []), ...allPillars.keys()])].map(i => allPillars[i]).filter(Boolean);
   const f0 = featured[0];
   const prompts = [...(h.prompts || [])].sort((a, b) => (b.slug === f0) - (a.slug === f0));
   const hero = `
@@ -97,8 +97,8 @@ async function renderHome(my) {
     work: `<section class="section" id="work"><div class="wrap">
       <div class="sec-head"><h2>${esc(site.work?.title || 'Selected work')}</h2>${(lens.workIntro || site.work?.intro) ? `<p>${esc(lens.workIntro || site.work?.intro)}</p>` : ''}</div>
       <div class="work-grid" id="work-grid"></div></div></section>`,
-    strengths: `<section class="section wash" id="strengths"><div class="wrap">
-      ${pillars.map(p => `<details class="pillar"><summary><h3>${esc(p.title)}</h3><span class="plus" aria-hidden="true"></span></summary><div class="pillar-body">${paras(p.text)}</div></details>`).join('')}
+    strengths: `<section class="section wash" id="strengths"><div class="wrap pillars">
+      ${pillars.map(p => `<div class="pillar"><h3>${esc(p.title)}</h3>${paras(p.text)}</div>`).join('')}
       </div></section>`,
     lab: `<section class="section" id="lab"><div class="wrap">
       <div class="sec-head"><h2>${esc(site.lab?.title || 'Lab')}</h2><p>${esc(site.lab?.intro || '')}</p></div></div>
@@ -194,7 +194,7 @@ function renderAbout() {
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
     <div class="how">${(a.how || []).map(x => `<div><h3>${esc(x.title)}</h3><p>${md(x.text)}</p></div>`).join('')}</div></div></section>
   <section class="section wash"><div class="wrap"><div class="sec-head"><h2>Where I've worked</h2></div>
-    <div class="xp">${(a.experience || []).map(x => `<div class="xp-row"><div><h3>${esc(x.org)}</h3><span>${esc(x.role)}</span></div><p>${md(x.text)}</p></div>`).join('')}</div></div></section>
+    <div class="xp">${(a.experience || []).map(x => `<details class="fold"><summary><span class="fold-t"><h3>${esc(x.org)}</h3><span>${esc(x.role)}</span></span><span class="plus" aria-hidden="true"></span></summary><p>${md(x.text)}</p></details>`).join('')}</div></div></section>
   ${pubs(a.publications)}
   <section class="section"><div class="wrap"><div class="sec-head"><h2>Outside the work</h2></div>
     ${(a.outsideCards || []).length ? stickers(a.outsideCards) : `<div style="max-width:680px">${paras(a.outside)}</div>`}</div></section>`;
