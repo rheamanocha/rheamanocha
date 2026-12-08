@@ -232,8 +232,8 @@
     "photo": "assets/img/about/headshot.jpg?v=3",
     "how": [
       {
-        "title": "Grounded in research",
-        "text": "I start with what people are actually trying to get done. I've run 200+ interviews and usability tests, and I let what I hear decide what to build, including whether AI should be involved at all."
+        "title": "Knowing when AI belongs",
+        "text": "I start with what people are trying to get done. After 200+ interviews and usability tests, I know the answer isn't always AI."
       },
       {
         "title": "Ethics and accessibility from the start",
@@ -248,7 +248,7 @@
       {
         "org": "Microsoft",
         "role": "Product Designer, Office Shared Experiences",
-        "text": "Six years designing AI-powered collaboration across Word, Copilot Chat, and Teams. **Catch Up:** took a Copilot Chat skill from concept to release and set the UX vision for catching up across Word. **Gather:** led V1 in Copilot Actions end to end, then built the agentic vision prototype that earned executive sponsorship and shaped a strategic pivot. **Stream:** redesigned screen recording (+9.9% start-to-upload completion in early data) and led accessibility research with 27 interviews."
+        "text": "Six years designing collaboration and AI-powered tools. **Catch Up:** took a Copilot Chat skill from concept to release and set the UX vision for catching up across Word. **Gather:** led V1 in Copilot Actions end to end, then built the agentic vision prototype that earned executive sponsorship and shaped a strategic pivot. **Stream:** redesigned screen recording (+9.9% start-to-upload completion in early data) and led accessibility research with 27 interviews."
       },
       {
         "org": "benefit.design",
@@ -358,6 +358,6 @@
   },
   "footer": {
     "headline": "Consider yourself caught up. Now let's chat.",
-    "note": "Made with Claude. Last updated November 2026."
+    "note": "Made with Claude. Last updated December 2026."
   }
 }
