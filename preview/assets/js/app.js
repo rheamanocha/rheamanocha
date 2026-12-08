@@ -212,6 +212,34 @@ const deck = (cards, label) => `<div class="deck" role="group" aria-roledescript
   <div class="deck-cards">${cards.map((c, i) => `<div class="deck-card" data-pos="${Math.min(i, 3)}"${i ? ' inert' : ''}>${c}</div>`).join('')}</div>
   <div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous card">&larr;</button><span aria-live="polite">1 of ${cards.length}</span><button type="button" data-d="1" aria-label="Next card">&rarr;</button></div></div>`;
 
+// desktop: prototypes and detailed screens break out wide, and the contents list steps aside
+let wideWatch = null;
+function sizeWide() {
+  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"])').forEach(f => {
+    f.classList.add('wide-out');
+    f.style.width = f.style.marginLeft = '';
+    if (window.innerWidth < 900) return;
+    const vw = document.documentElement.clientWidth;
+    const w = Math.max(f.offsetWidth, Math.min(vw - 64, 1360, (window.innerHeight - 210) * (f.querySelector('iframe[src*="catch-up"]') ? 1.5 : 1.75)));
+    const left = f.getBoundingClientRect().left;
+    f.style.width = `${w}px`;
+    f.style.marginLeft = `${(vw - w) / 2 - left}px`;
+  });
+}
+function initWide() {
+  wideWatch?.disconnect();
+  sizeWide();
+  const toc = app().querySelector('.toc');
+  if (!toc) return;
+  const seen = new Set();
+  wideWatch = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    toc.classList.toggle('away', seen.size > 0);
+  }, { rootMargin: '-80px 0px -25% 0px' });
+  app().querySelectorAll('.wide-out').forEach(f => wideWatch.observe(f));
+}
+window.addEventListener('resize', () => sizeWide());
+
 function initDecks() {
   app().querySelectorAll('.shots').forEach(d => {
     const figs = [...d.querySelectorAll('figure')], n = figs.length, box = d.querySelector('.shots-stage');
@@ -297,6 +325,7 @@ async function renderCase(slug, my) {
     <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
   initDecks();
+  initWide();
   app().querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: 'smooth' })));
 }
 
