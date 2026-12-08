@@ -443,3 +443,10 @@ html{overflow-x:clip}
 .m-team{grid-column:span 3;background:#F2F2F2}
 @media(max-width:760px){.bt-m{grid-column:span 6;padding:16px 20px}.m-company,.m-timeline{grid-column:span 3}.m-timeline{order:-1}.m-company{order:-2}}
 .m-audience,.m-team{order:1}
+/* calmer: contained bento, details in one quiet tile */
+.bento{width:auto;margin-left:0;gap:10px}
+.bento .bt{border-radius:18px}
+.bt-metas{background:#F4F6FC;border-radius:18px;padding:20px 24px;gap:16px 24px}
+.bento .bt-m{background:none;color:inherit;border-radius:0;padding:0}
+.bt-m dd{font-size:15px}
+@media(max-width:760px){.bt-m{padding:0}}
