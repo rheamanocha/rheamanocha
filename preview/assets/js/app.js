@@ -172,6 +172,18 @@ function pubs(p) {
     ${p.intro ? `<p class="pub-intro">${esc(p.intro)}</p>` : ''}<ul class="pubs">${items}</ul>${th}</div></section>`;
 }
 
+const STICKERS = {
+  mountain: '<path d="M4 38 18 14l8 13 5-7 13 18Z"/><circle cx="37" cy="11" r="4"/>',
+  plane: '<path d="M43 5 5 21l15 6 6 16Z"/><path d="M20 27 43 5"/>',
+  shoe: '<path d="M5 33V17l9 4c2 5 7 6 11 4l8 8c8 1 11 3 11 7H8q-3 0-3-7Z"/><path d="m22 28 4-4m2 8 4-4"/>',
+  book: '<path d="M24 12C18 7 10 8 5 10v29c5-2 13-3 19 2 6-5 14-4 19-2V10c-5-2-13-3-19 2Zm0 0v29"/>',
+  party: '<path d="m6 43 10-27 17 17Z"/><path d="M27 15q0-8 8-9m-2 18q5-6 11-3M22 7v3m18 5h3m-3 20h3"/>',
+  chart: '<path d="M6 6v36h37"/><path d="M13 34v-9m10 9V15m10 19V21"/>'
+};
+function stickers(list) {
+  return `<ul class="stickers">${list.map(x => `<li><span class="sticker" aria-hidden="true"><svg viewBox="0 0 48 48">${STICKERS[x.icon] || ''}</svg></span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul>`;
+}
+
 function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
@@ -185,7 +197,7 @@ function renderAbout() {
     <div class="xp">${(a.experience || []).map(x => `<div class="xp-row"><div><h3>${esc(x.org)}</h3><span>${esc(x.role)}</span></div><p>${md(x.text)}</p></div>`).join('')}</div></div></section>
   ${pubs(a.publications)}
   <section class="section"><div class="wrap"><div class="sec-head"><h2>Outside the work</h2></div>
-    <div style="max-width:680px">${paras(a.outside)}</div></div></section>`;
+    ${(a.outsideCards || []).length ? stickers(a.outsideCards) : `<div style="max-width:680px">${paras(a.outside)}</div>`}</div></section>`;
 }
 
 async function renderCase(slug, my) {

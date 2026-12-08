@@ -223,5 +223,6 @@
     "**Problem:** coming back to a shared document, it was hard to tell what had changed.",
     "**My part:** set the UX vision, led a pivot to a chat-based experience, and wrote the design spec.",
     "**Outcome:** launched in Word for the web in 2026."
-  ]
+  ],
+  "audience": "People returning to a shared Word document after time away"
 }

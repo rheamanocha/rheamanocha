@@ -152,5 +152,6 @@
     "**Problem:** screen recording was the main use case, but the flow was hard to use.",
     "**My part:** led the redesign end to end, adding a movable camera bubble.",
     "**Outcome:** +9.9% start-to-upload in early data."
-  ]
+  ],
+  "audience": "Presenters recording walkthroughs and async updates at work"
 }
