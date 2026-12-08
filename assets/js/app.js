@@ -97,7 +97,7 @@ async function renderHome(my) {
     work: `<section class="section" id="work"><div class="wrap">
       <div class="sec-head"><h2>${esc(site.work?.title || 'Selected work')}</h2>${(lens.workIntro || site.work?.intro) ? `<p>${esc(lens.workIntro || site.work?.intro)}</p>` : ''}</div>
       <div class="work-grid" id="work-grid"></div></div></section>`,
-    strengths: `<section class="section wash" id="strengths"><div class="wrap pillars">
+    strengths: `<section class="section wash" id="strengths"><div class="wrap">
       ${pillars.map(p => `<div class="pillar"><h3>${esc(p.title)}</h3>${paras(p.text)}</div>`).join('')}
       </div></section>`,
     lab: `<section class="section" id="lab"><div class="wrap">
@@ -188,7 +188,7 @@ function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
   <div class="wrap about-hero reveal-hero">
-    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a> <button type="button" class="copy" data-copy="${esc(site.links.email)}">Copy</button></p>` : ''}</div>
+    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}</div>
     ${a.photo && a.photoBack ? `<button type="button" class="portrait flip" aria-pressed="false" aria-label="Flip the photo"><span class="flip-in"><img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}"><img class="back-face" src="${esc(a.photoBack)}" alt="${esc(a.photoBackAlt || '')}"></span><span class="flip-hint" aria-hidden="true">&#8635; flip me</span></button>` : `<div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>`}
   </div>
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
@@ -325,7 +325,7 @@ async function renderCase(slug, my) {
   app().innerHTML = `<div class="wrap">${head}
     ${cs.draft ? `<div class="draft"><strong>Draft outline.</strong> Replace the bracketed prompts with your story, then set draft to false.</div>` : ''}
     ${cs.catchup ? `<div class="agent"><div class="agent-card" id="agent-card" role="dialog" aria-label="Case study summary" hidden><p class="agent-hi">Here’s the short version:</p><div class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></div><ul aria-live="polite">${cs.catchup.map(x => `<li>${md(x)}</li>`).join('')}</ul></div><button type="button" class="agent-btn" aria-expanded="false" aria-controls="agent-card"><span aria-hidden="true">&#10022;</span> <b>Catch me up</b></button></div>` : ''}
-    <div class="cs-body"><nav class="toc" aria-label="On this page">${toc}</nav><div>${body}
+    <div class="cs-body"><div>${body}
     ${n ? `<div class="next"><p>Next project</p><a href="${csLink(n.slug)}">${esc(n.title)}</a></div>` : ''}</div></div></div>`;
   initDecks();
   initWide();
