@@ -99,6 +99,7 @@
       "level": 3,
       "stack": true,
       "items": [
+        "**Meet people where they work:** requests needed to show up where teams already talk. Email often got lost as work moved to chat, so we built a bot that lives in Teams.",
         "**One-to-one works better:** messages were easier to find than group chat requests, felt less like spam, and protected privacy. So Gather messages each person individually.",
         "**Show the plan first:** people wanted to know what would happen after they hit send. They now preview the plan and the exact message before approving.",
         "**Say when reminders go:** people didn’t assume reminders would be sent. Gather tells them they will be, and when.",
@@ -108,7 +109,43 @@
     {
       "type": "text",
       "heading": "First release",
-      "body": "I owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+      "body": "Many people were new to AI at the time, so Copilot Actions gave them a scaffold: ready-made prompts that structured a workflow and could run as recurring tasks. Gather helped them collect information from large groups. They filled in the blanks, previewed the plan, and the work then happened in Teams.\n\nI owned the end-to-end UX: user journeys, the source-of-truth prototype, the guided setup, and the Teams identity, request message, and reports. I also led a design principles workshop, wrote accessibility specs, and prepared screens for Responsible AI review."
+    },
+    {
+      "type": "toggle",
+      "heading": "",
+      "views": [
+        {
+          "label": "Pick a goal",
+          "image": "assets/img/gather/flow-pick.jpg",
+          "alt": "Gather: Pick a goal. Start from a ready-made action instead of a blank prompt.",
+          "note": "Start from a ready-made action instead of a blank prompt."
+        },
+        {
+          "label": "Fill in the blanks",
+          "image": "assets/img/gather/flow-fill.jpg",
+          "alt": "Gather: Fill in the blanks. The prompt shows exactly what Copilot needs to know.",
+          "note": "The prompt shows exactly what Copilot needs to know."
+        },
+        {
+          "label": "Add the details",
+          "image": "assets/img/gather/flow-people.jpg",
+          "alt": "Gather: Add the details. Choose people, a link, and a deadline.",
+          "note": "Choose people, a link, and a deadline."
+        },
+        {
+          "label": "Preview the plan",
+          "image": "assets/img/gather/flow-plan.jpg",
+          "alt": "Gather: Preview the plan. Check the message, reminders, and updates before anything is sent.",
+          "note": "Check the message, reminders, and updates before anything is sent."
+        },
+        {
+          "label": "Land in Teams",
+          "image": "assets/img/gather/flow-teams.jpg",
+          "alt": "Gather: Land in Teams. Each person gets the request where they already work.",
+          "note": "Each person gets the request where they already work."
+        }
+      ]
     },
     {
       "type": "gallery",
