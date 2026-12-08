@@ -498,10 +498,6 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .proto iframe[src*="gather-flow"]{aspect-ratio:auto;height:420px}
 @supports (height:1cqw){.proto:has(iframe[src*="gather-flow"]){container-type:inline-size}.proto iframe[src*="gather-flow"]{height:calc(56.7cqw + 70px)}}
 
-/* Gather identity stills: whole window, no crop */
-.shot:has(img[src*="identity-"]){aspect-ratio:auto;height:auto;min-height:0;padding:0;background:none}
-.shot img[src*="identity-"]{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
-
 /* wide prototypes on desktop */
 .toc{transition:opacity .25s,transform .25s,visibility .25s}
 @media(min-width:900px){
@@ -510,3 +506,8 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .wide-out iframe{max-width:none}
 .embed.wide-out iframe{aspect-ratio:auto;height:calc(100vh - 170px);min-height:480px}
 }
+
+/* Gather identity: three focused crops in one row */
+figure:has(img[src*="identity-crop"]) .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+figure:has(img[src*="identity-crop"]) .g-item img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;border:1px solid var(--line);border-radius:10px;padding:0}
+@media(max-width:640px){figure:has(img[src*="identity-crop"]) .gallery{grid-template-columns:1fr}}

@@ -118,21 +118,26 @@
       "caption": "Try the first release: tap the highlighted spot to move through it."
     },
     {
-      "type": "image",
+      "type": "gallery",
       "heading": "Building trust in the bot’s identity",
       "level": 3,
-      "image": "assets/img/gather/identity-1.jpg",
-      "caption": "Phase 1: every message comes from a bot, named “[Creator] via Gather.”"
-    },
-    {
-      "type": "image",
-      "image": "assets/img/gather/identity-2.jpg",
-      "caption": "Phase 2: the first message comes from the person, then Gather introduces itself and follows up."
-    },
-    {
-      "type": "image",
-      "image": "assets/img/gather/identity-3.jpg",
-      "caption": "Phase 3: follow-ups read “Gather on behalf of” the person."
+      "items": [
+        {
+          "image": "assets/img/gather/identity-crop-1.jpg",
+          "alt": "Phase 1: every message comes from a bot, named “[Creator] via Gather.”",
+          "caption": "Phase 1: every message comes from a bot, named “[Creator] via Gather.”"
+        },
+        {
+          "image": "assets/img/gather/identity-crop-2.jpg",
+          "alt": "Phase 2: the first message comes from the person, then Gather introduces itself and follows up.",
+          "caption": "Phase 2: the first message comes from the person, then Gather introduces itself and follows up."
+        },
+        {
+          "image": "assets/img/gather/identity-crop-3.jpg",
+          "alt": "Phase 3: follow-ups read “Gather on behalf of” the person.",
+          "caption": "Phase 3: follow-ups read “Gather on behalf of” the person."
+        }
+      ]
     },
     {
       "type": "gallery",
