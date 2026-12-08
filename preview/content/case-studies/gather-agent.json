@@ -113,8 +113,7 @@
     {
       "type": "prototype",
       "src": "prototypes/gather-flow.html",
-      "title": "Clickable Gather first release prototype",
-      "caption": "Try the first release: tap the highlighted spot to move through it."
+      "title": "Clickable Gather first release prototype"
     },
     {
       "type": "gallery",
@@ -137,32 +136,18 @@
       "level": 3
     },
     {
-      "type": "toggle",
-      "views": [
+      "type": "gallery",
+      "items": [
         {
-          "label": "The system",
           "image": "assets/img/gather/ds-overview.jpg",
-          "alt": "Overview of the Gather design system file",
-          "note": "Components, full conversations, message types, and explorations in one place."
-        },
-        {
-          "label": "Building blocks",
-          "image": "assets/img/gather/ds-pieces.jpg",
-          "alt": "Gather icons, headers, footers, and Teams sidebars",
-          "note": "Icons, headers, footers, and Teams sidebars."
-        },
-        {
-          "label": "Conversations",
-          "image": "assets/img/gather/ds-conversations.jpg",
-          "alt": "Teams conversation components",
-          "note": "Reusable Teams message groups for different scenarios."
+          "alt": "Overview of the Gather design system file"
         }
       ]
     },
     {
       "type": "text",
       "heading": "From first release to agent",
-      "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear."
+      "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear.\n\nTwo challenges stood out: reconciling how the agent communicates with recipients, and keeping the creator informed without adding too much noise."
     },
     {
       "type": "embed",
