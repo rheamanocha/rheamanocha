@@ -136,7 +136,7 @@
   "pillars": [
     {
       "title": "AI-first, and I build to learn",
-      "text": "I've designed Copilot features and exploratory agents that take work off people's plates. When I want to test an idea, I vibe code it with Claude instead of waiting on a mockup.\n\nThe lab below is a small collection of what came out of that.",
+      "text": "I use AI to test ideas faster, build consensus with prototypes, and raise the fidelity of my concepts.",
       "links": [
         {
           "label": "Copilot Actions",
@@ -154,7 +154,7 @@
     },
     {
       "title": "Enterprise depth, on products people rely on",
-      "text": "Work tools have to be clear for new users and fast for people who live in them. I've designed across Microsoft 365 surfaces and teams, and I'm comfortable with the complexity that comes with products at that scale.",
+      "text": "I bring 6+ years of experience designing Microsoft 365 tools that stay clear for new users and fast for daily ones.",
       "links": [
         {
           "label": "Screen recording in M365",
@@ -165,6 +165,10 @@
           "slug": "catch-up-in-word"
         }
       ]
+    },
+    {
+      "title": "Grounded in research",
+      "text": "I've run 200+ interviews and usability tests, and I let what I hear decide what to build."
     }
   ],
   "lab": {

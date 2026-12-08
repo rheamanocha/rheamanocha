@@ -407,3 +407,25 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .m-cam span::after{top:40px;width:44px;height:44px}
 .scene-record.go .m-cam{right:calc(100% - 88px)}
 .portrait,.portrait.flip{aspect-ratio:3/4}
+
+/* pillars: three columns, stacked on mobile */
+#strengths{padding-block:48px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.pillars .pillar{display:block;padding:0;border:0}
+.pillars .pillar h3{font-size:clamp(1.3rem,2vw,1.6rem);margin:0 0 12px}
+.pillars .pillar p{font-size:16px;margin:0 0 12px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr;gap:0}.pillars .pillar{padding:22px 0}.pillars .pillar+.pillar{border-top:1px solid #CBD5EA}}
+/* where I've worked: tap to expand */
+.fold{border-top:1px solid #CBD5EA}
+.fold:last-child{border-bottom:1px solid #CBD5EA}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold-t h3{margin:0 0 4px}
+.fold-t>span{color:var(--ink2)}
+.plus{flex:none;width:36px;height:36px;border-radius:50%;background:#2F5BEA;position:relative;transition:transform .25s}
+.plus::before,.plus::after{content:"";position:absolute;left:11px;right:11px;top:17px;height:2px;border-radius:2px;background:#fff}
+.plus::after{transform:rotate(90deg)}
+.fold[open] .plus{transform:rotate(45deg)}
+.fold p{max-width:70ch;margin:0;padding-bottom:24px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.plus{transition:none}}
+.xp .fold:first-child{border-top:0}
