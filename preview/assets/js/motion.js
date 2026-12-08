@@ -43,16 +43,18 @@
       if (still) box.classList.add('go');
       else whenSeen(box, () => {
         // loop: before, after, repeat
-        const cam = box.querySelector('.m-cam'), shapes = ['circle', 'square', 'cutout', 'star'];
+        const cam = box.querySelector('.m-cam');
+        // camera: shift left, try each shape there, then head back
+        const frames = [[true, 'circle'], [true, 'square'], [true, 'cutout'], [true, 'star'], [false, 'circle']];
         let n = 0;
         const step = () => {
           if (!box.isConnected) return;
-          const on = box.classList.toggle('go');
-          // the camera also changes shape on every move
-          if (cam) cam.dataset.shape = shapes[++n % shapes.length];
-          setTimeout(step, cam ? 2200 : on ? 3200 : 2200);
+          if (!cam) return setTimeout(step, box.classList.toggle('go') ? 3200 : 2200);
+          const [left, shape] = frames[n++ % frames.length];
+          box.classList.toggle('go', left); cam.dataset.shape = shape;
+          setTimeout(step, 1700);
         };
-        setTimeout(step, cam ? 1600 : 700);
+        setTimeout(step, cam ? 1400 : 700);
       });
     }
   }
