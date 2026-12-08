@@ -215,7 +215,7 @@ const deck = (cards, label) => `<div class="deck" role="group" aria-roledescript
 // desktop: prototypes and detailed screens break out wide, and the contents list steps aside
 let wideWatch = null;
 function sizeWide() {
-  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"])').forEach(f => {
+  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"]), figure:has(img[src*="word-full"])').forEach(f => {
     f.classList.add('wide-out');
     f.style.width = f.style.marginLeft = '';
     const title = f.querySelector('img[src*="identity-crop"]') && f.closest('section').querySelector('h2, h3');
