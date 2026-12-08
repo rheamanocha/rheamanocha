@@ -212,6 +212,18 @@ const deck = (cards, label) => `<div class="deck" role="group" aria-roledescript
   <div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous card">&larr;</button><span aria-live="polite">1 of ${cards.length}</span><button type="button" data-d="1" aria-label="Next card">&rarr;</button></div></div>`;
 
 function initDecks() {
+  app().querySelectorAll('.shots').forEach(d => {
+    const figs = [...d.querySelectorAll('figure')], n = figs.length, box = d.querySelector('.shots-stage');
+    let at = 0, x0 = null;
+    const go = step => {
+      at = (at + step + n) % n;
+      figs.forEach((f, i) => f.classList.toggle('off', i !== at));
+      d.querySelector('.deck-nav span').textContent = `${at + 1} of ${n}`;
+    };
+    d.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => go(+b.dataset.d)));
+    box.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    box.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(e.clientX < x0 ? 1 : -1); x0 = null; });
+  });
   app().querySelectorAll('.deck').forEach(d => {
     const cards = [...d.querySelectorAll('.deck-card')], n = cards.length;
     let at = 0, x0 = null, swiped = false;
@@ -241,7 +253,8 @@ async function renderCase(slug, my) {
     const tag = s.level === 3 ? 'h3' : 'h2';
     const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
-    if (s.type === 'iconrow') b = `<ul class="iconrow">${s.items.map(x => `<li><span class="ir-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ROW_ICONS[x.icon] || ''}</svg></span><b>${esc(x.title)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>`;
+    if (s.type === 'annotated') b = `${s.body ? paras(s.body) : ''}<div class="anno"><div class="anno-img"><img src="${esc(s.image)}" alt="${esc(s.alt)}" loading="lazy">${s.notes.map((n, k) => `<span class="pin" style="left:${+n.x}%;top:${+n.y}%" aria-hidden="true">${k + 1}</span>`).join('')}</div><ol>${s.notes.map(n => `<li><span>${md(n.text)}</span></li>`).join('')}</ol></div>`;
+    else if (s.type === 'iconrow') b = `<ul class="iconrow">${s.items.map(x => `<li><span class="ir-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ROW_ICONS[x.icon] || ''}</svg></span><b>${esc(x.title)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>`;
     else if (s.stack && (s.type === 'table' || s.type === 'bullets')) b = deck(s.type === 'table'
       ? s.rows.map(r => `<h4>${md(r[0])}</h4>${r.slice(1).map((x, k) => `<p><small>${esc(s.columns[k + 1])}</small>${md(x)}</p>`).join('')}`)
       : s.items.map(x => { const m = x.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/); return m ? `<h4>${md(m[1])}</h4><p>${md(m[2].charAt(0).toUpperCase() + m[2].slice(1))}</p>` : `<p>${md(x)}</p>`; }), s.heading);
@@ -256,7 +269,7 @@ async function renderCase(slug, my) {
     else if (s.type === 'table') b = `<table class="cs-table"><thead><tr>${s.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((x, k) => `<td data-label="${esc(s.columns[k])}">${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     else if (s.type === 'studies') b = `<div class="studies">${s.items.map(x => `<div class="study"><div class="study-top"><b>${esc(x.value)}</b><span>${esc(x.study)}</span></div><div><h4>What I learned</h4><p>${md(x.learned)}</p></div><div class="study-impact"><h4>Impact</h4><p>${md(x.impact)}</p></div></div>`).join('')}</div>`;
     else if (s.type === 'timeline') b = `${s.body ? paras(s.body) : ''}<div class="swap tl"><div class="swap-tabs" style="--n:${s.stages.length}">${s.stages.map((x, k) => `<button type="button" aria-pressed="${!k}" data-swap="${k}">${esc(x.label)}</button>`).join('')}</div>${s.stages.map((x, k) => `<div class="swap-panel"${k ? ' hidden' : ''}><h4>${esc(x.title)}</h4><p>${md(x.text)}</p>${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.alt || x.title)}">` : ''}</div>`).join('')}</div>`;
-    else if (s.type === 'toggle') b = `${s.body ? paras(s.body) : ''}<div class="swap"><div class="swap-tabs" style="--n:${s.views.length}">${s.views.map((x, k) => `<button type="button" aria-pressed="${!k}" data-swap="${k}">${esc(x.label)}</button>`).join('')}</div>${s.views.map((x, k) => `<figure class="swap-panel"${k ? ' hidden' : ''}><img src="${esc(x.image)}" alt="${esc(x.alt || x.label)}">${x.notes ? `<ol>${x.notes.map(n => `<li>${md(n)}</li>`).join('')}</ol>` : ''}</figure>`).join('')}</div>`;
+    else if (s.type === 'toggle') b = `${s.body ? paras(s.body) : ''}<div class="shots" role="group" aria-roledescription="carousel" aria-label="${esc(s.heading || 'Concepts')}"><div class="shots-stage">${s.views.map((x, k) => `<figure${k ? ' class="off"' : ''}><img src="${esc(x.image)}" alt="${esc(x.alt || x.label)}"><figcaption><b>${esc(x.label)}</b>${x.note ? md(x.note) : ''}</figcaption></figure>`).join('')}</div><div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous">&larr;</button><span aria-live="polite">1 of ${s.views.length}</span><button type="button" data-d="1" aria-label="Next">&rarr;</button></div></div>`;
     else if (s.type === 'quote') b = `<blockquote>${esc(s.quote)}${s.attribution ? `<cite>${esc(s.attribution)}</cite>` : ''}</blockquote>`;
     else b = paras(s.body);
     return `<section class="cs-sec" id="s${i}">${head}${b}</section>`;

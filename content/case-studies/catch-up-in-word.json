@@ -86,94 +86,102 @@
         "**“Since my last visit”:** people anchor on their own last visit, not on dates, and say “summarize” or “show” more naturally than “catch me up.”",
         "**Attention management:** for comments, people want to see where they were mentioned, what’s waiting on them, and get there fast.",
         "**Meaning matters:** people want who did what by default, and care more about decisions than formatting changes.",
-        "**Context has a limit:** mixing in information from outside the document can tip from helpful to overwhelming."
+        "**Context has a limit:** mixing in information from outside the document can tip from helpful to overwhelming.",
+        "**Filtering is a big need:** people want to narrow a catch-up to what matters to them.",
+        "**Activity changes the job:** busy documents and quiet ones call for different kinds of catch-up.",
+        "**Detail is personal:** how much people want in a summary varies."
       ],
       "level": 3,
       "stack": true
     },
     {
-      "type": "table",
-      "heading": "Key design decisions",
-      "columns": [
-        "Decision",
-        "Why"
-      ],
-      "rows": [
-        [
-          "Move Catch Up from a small panel into Copilot Chat",
-          "Allows follow-up questions and richer context"
-        ],
-        [
-          "Lead with a structured summary: changes, discussions, decisions, and action items",
-          "Research showed a strong preference for scannable sections"
-        ],
-        [
-          "Show who did what, with links back into the document",
-          "People expect attribution and a fast path back"
-        ],
-        [
-          "Treat “catch up” and “take action” as separate but connected jobs",
-          "Looking back and looking forward are different needs"
-        ],
-        [
-          "Use existing design-system components first",
-          "Less engineering risk and consistency with Copilot"
-        ],
-        [
-          "Write suggested prompts in users’ own words",
-          "Survey language guided the wording tested in experiments"
-        ],
-        [
-          "Add an overview line, and say “most relevant” only when content was left out",
-          "Being clear about scope builds trust"
-        ]
+      "type": "text",
+      "heading": "Fixing the flyout",
+      "body": "When I joined, the task was to reconcile our catch-up surfaces and improve the flyout. It mostly said that someone had left a comment, which duplicated the comments tab without adding context.\n\nI explored different ways to organize it, then took them through several rounds of concept testing and customer sessions."
+    },
+    {
+      "type": "toggle",
+      "views": [
+        {
+          "label": "Before",
+          "image": "assets/img/catchup/concept-before.jpg",
+          "alt": "Catch Up before: The flyout was often empty, and it only surfaced comment activity.",
+          "note": "The flyout was often empty, and it only surfaced comment activity."
+        },
+        {
+          "label": "Simple list",
+          "image": "assets/img/catchup/concept-flyout.jpg",
+          "alt": "Catch Up simple list: One list of comments, mentions, edits, and tasks, with a line of context each.",
+          "note": "One list of comments, mentions, edits, and tasks, with a line of context each."
+        },
+        {
+          "label": "At a glance",
+          "image": "assets/img/catchup/concept-glance.jpg",
+          "alt": "Catch Up at a glance: Counts up top to filter by contributors, edits, mentions, and comments.",
+          "note": "Counts up top to filter by contributors, edits, mentions, and comments."
+        },
+        {
+          "label": "Tabs",
+          "image": "assets/img/catchup/concept-tabs.jpg",
+          "alt": "Catch Up tabs: Separate views, including related activity from Teams and Outlook.",
+          "note": "Separate views, including related activity from Teams and Outlook."
+        },
+        {
+          "label": "Side pane",
+          "image": "assets/img/catchup/concept-pane.jpg",
+          "alt": "Catch Up side pane: Prioritized cards with a reason they matter and a next action.",
+          "note": "Prioritized cards with a reason they matter and a next action."
+        },
+        {
+          "label": "In context",
+          "image": "assets/img/catchup/concept-context.jpg",
+          "alt": "Catch Up in context: Step through changes right where they happened in the document.",
+          "note": "Step through changes right where they happened in the document."
+        }
       ]
     },
     {
-      "type": "gallery",
-      "items": [
-        {
-          "image": "assets/img/catchup/summary.jpg",
-          "alt": "Summary panel with Comments and Content updates sections",
-          "caption": "Scannable sections, names on every change, and links back into the document"
-        }
-      ],
-      "wide": true
-    },
-    {
       "type": "prototype",
-      "heading": "Exploration: a flyout option",
       "src": "prototypes/catch-up-flyout.html",
       "title": "Clickable Catch Up flyout exploration",
       "caption": "An option we explored: Catch Up as a lightweight flyout, with filters for contributors, edits, mentions, and comments."
     },
     {
-      "type": "timeline",
-      "heading": "Staging the value",
-      "level": 3,
-      "body": "We shipped in stages: crawl, walk, run.",
-      "stages": [
+      "type": "text",
+      "heading": "Going all in on Copilot Chat",
+      "body": "As business priorities shifted, and with feedback from leadership, we took what we had learned and focused on an agentic Catch Up skill in Copilot Chat. It covers document changes, comments, tasks, and mentions, and it surfaces what’s relevant to you."
+    },
+    {
+      "type": "annotated",
+      "heading": "From raw text to a summary you can scan",
+      "image": "assets/img/catchup/summary.jpg",
+      "alt": "Catch Up summary in Copilot Chat with numbered notes",
+      "notes": [
         {
-          "label": "Crawl",
-          "title": "Change summaries",
-          "text": "Simple summaries of what changed."
+          "x": 62,
+          "y": 23.6,
+          "text": "**Since your last visit:** the summary is anchored to you, not a date range."
         },
         {
-          "label": "Walk",
-          "title": "Comments and mentions",
-          "text": "Bring in the conversations and the places people need you."
+          "x": 32,
+          "y": 29,
+          "text": "**Sections** organize what changed, so you can jump to what you care about."
         },
         {
-          "label": "Run",
-          "title": "More surfaces",
-          "text": "Extend catch-up beyond the first surface."
+          "x": 94,
+          "y": 44.6,
+          "text": "**A consistent item structure** says who did what, with just enough detail."
+        },
+        {
+          "x": 53,
+          "y": 45,
+          "text": "**Citations** link back to the document, which builds trust."
         }
       ]
     },
     {
       "type": "text",
-      "heading": "Delivery",
-      "body": "I designed the first version end to end, wrote the spec engineering implemented, and set up internal dogfooding. I also co-owned experiments to make catch-up richer, and started a weekly design and engineering sync."
+      "body": "I wrote the design spec engineering implemented, set up internal dogfooding, co-owned experiments to make catch-up richer, and started a weekly design and engineering sync."
     },
     {
       "type": "gallery",
