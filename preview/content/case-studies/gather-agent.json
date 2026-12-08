@@ -232,29 +232,6 @@
       ]
     },
     {
-      "type": "timeline",
-      "heading": "Staging the value",
-      "level": 3,
-      "body": "Rather than waiting for the full agent, we planned to deliver value in increments, so people could benefit sooner while we kept learning.",
-      "stages": [
-        {
-          "label": "Release",
-          "title": "First release",
-          "text": "Guided scenarios in Copilot Actions, shipped to Targeted Release."
-        },
-        {
-          "label": "MVP",
-          "title": "Agent MVP",
-          "text": "A conversational, multi-turn agent, designed and specified as the basis for the proof of concept."
-        },
-        {
-          "label": "Reach",
-          "title": "Broader reach",
-          "text": "Support for groups and distribution lists, requested by preview customers and phased in."
-        }
-      ]
-    },
-    {
       "type": "bullets",
       "heading": "Impact",
       "items": [
