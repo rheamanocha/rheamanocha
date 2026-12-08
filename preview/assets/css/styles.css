@@ -533,8 +533,8 @@ figure:has(img[src*="/ds-"]) .g-item img{width:100%;height:auto;aspect-ratio:aut
 
 /* callout lines run into the side of the text */
 @media(min-width:1024px){
-.anno{--gap:30px}
-.anno li{border:0;padding:0;width:168px;transform:translateY(-50%)}
+.anno{--gap:48px;--w:300px}
+.anno li{border:0;padding:0;width:156px;transform:translateY(-50%)}
 .anno li::after{top:50%;margin-top:-1px}
 .anno li.co-r::after{right:calc(100% + 8px);width:calc(var(--gap) - 8px + var(--w) * (100 - var(--x)) / 100)}
 .anno li.co-l::after{left:calc(100% + 8px);width:calc(var(--gap) - 8px + var(--w) * var(--x) / 100)}
