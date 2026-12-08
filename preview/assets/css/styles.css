@@ -259,7 +259,7 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .cs-table th,.cs-table td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
 .cs-table th{background:var(--wash);font-weight:500;color:var(--ink2)}
 .cs-table td strong{display:block}
-@media(max-width:640px){.cs-table{font-size:13px;line-height:1.45}.cs-table th,.cs-table td{padding:10px 8px;hyphens:auto;overflow-wrap:break-word}}
+@media(max-width:640px){.cs-table{font-size:13px;line-height:1.45}.cs-table th,.cs-table td{padding:10px 8px;hyphens:manual;overflow-wrap:break-word}}
 
 .studies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:15px;line-height:1.5}
 .study{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:14px;background:var(--wash);border-radius:18px;padding:16px}
