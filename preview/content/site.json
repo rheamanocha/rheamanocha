@@ -136,7 +136,7 @@
   "pillars": [
     {
       "title": "AI-first, and I build to learn",
-      "text": "I increasingly use AI to experiment, test ideas faster, build consensus with prototypes, and raise the fidelity of my concepts. The lab below holds a few outside-of-work ideas.",
+      "text": "I use AI to test ideas faster, build consensus with prototypes, and raise the fidelity of my concepts.",
       "links": [
         {
           "label": "Copilot Actions",
@@ -154,7 +154,7 @@
     },
     {
       "title": "Enterprise depth, on products people rely on",
-      "text": "Work tools have to be clear for new users and fast for daily ones. I've designed across Microsoft 365, and I'm comfortable with the complexity that comes at that scale.",
+      "text": "I design Microsoft 365 tools that stay clear for new users and fast for the people who use them daily.",
       "links": [
         {
           "label": "Screen recording in M365",
@@ -168,7 +168,7 @@
     },
     {
       "title": "Grounded in research",
-      "text": "I start with what people are trying to get done. I've run 200+ interviews and usability tests, and I let what I hear decide what to build."
+      "text": "I've run 200+ interviews and usability tests, and I let what I hear decide what to build."
     }
   ],
   "lab": {
