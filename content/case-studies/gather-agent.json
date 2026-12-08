@@ -63,66 +63,46 @@
       ]
     },
     {
-      "type": "table",
+      "type": "iconrow",
       "heading": "Research",
-      "columns": [
-        "Activity",
-        "My part",
-        "What it drove"
-      ],
-      "rows": [
-        [
-          "Concept test of five setup treatments",
-          "Led",
-          "Direction for the guided setup pages"
-        ],
-        [
-          "Scenario research for the first release",
-          "Co-ran with PM",
-          "A narrower set of scenarios the team could commit to"
-        ],
-        [
-          "22 sessions on the agent prototype",
-          "Design partner; my prototype was tested",
-          "Naming, messaging, and preview decisions"
-        ],
-        [
-          "Preview and in-product feedback",
-          "Monitored",
-          "Priority for groups and distribution lists"
-        ],
-        [
-          "Competitive analysis of AI agents",
-          "Led",
-          "Recommendation to differentiate through Microsoft 365 integration"
-        ]
+      "items": [
+        {
+          "icon": "chat",
+          "title": "Setup concept test",
+          "text": "Five setup treatments"
+        },
+        {
+          "icon": "layers",
+          "title": "Scenario research",
+          "text": "Narrowing the first release"
+        },
+        {
+          "icon": "people",
+          "title": "Agent prototype",
+          "text": "22 sessions on my prototype"
+        },
+        {
+          "icon": "survey",
+          "title": "User feedback",
+          "text": "From preview and in product"
+        },
+        {
+          "icon": "search",
+          "title": "Competitive analysis",
+          "text": "AI agents in the market"
+        }
       ]
     },
     {
-      "type": "table",
+      "type": "bullets",
       "heading": "What we learned",
       "level": 3,
-      "columns": [
-        "Finding",
-        "What it meant for design"
-      ],
-      "rows": [
-        [
-          "One-to-one messages were easier to find than group chat requests, felt less like spam, and protected privacy.",
-          "Gather messages each person individually."
-        ],
-        [
-          "People wanted to know what would happen after they hit send.",
-          "A preview of the plan and the exact message, for approval first."
-        ],
-        [
-          "People did not assume reminders would be sent unless told, and wanted to know the schedule.",
-          "Tell people reminders will be sent, and when."
-        ],
-        [
-          "In a side-by-side test, 5 of 8 participants preferred the name “Gather.”",
-          "The agent kept the name Gather."
-        ]
+      "stack": true,
+      "items": [
+        "**One-to-one works better:** messages were easier to find than group chat requests, felt less like spam, and protected privacy. So Gather messages each person individually.",
+        "**Show the plan first:** people wanted to know what would happen after they hit send. They now preview the plan and the exact message before approving.",
+        "**Say when reminders go:** people didn’t assume reminders would be sent. Gather tells them they will be, and when.",
+        "**The name stuck:** in a side-by-side test, 5 of 8 participants preferred “Gather,” so the agent kept it."
       ]
     },
     {

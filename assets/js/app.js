@@ -201,6 +201,7 @@ function renderAbout() {
 }
 
 const ROW_ICONS = {
+  search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
   chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.3 2.5-5.5 5.500-5.500s5.500 2.200 5.500 5.500"/><circle cx="17" cy="9.500" r="2.4"/><path d="M16.500 14c2.600 0 4.200 1.900 4.200 4.500"/>',
   survey: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.500 11h7M8.500 15h7"/>',
