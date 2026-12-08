@@ -34,14 +34,16 @@
     const s = scenes[slug];
     if (s && !root.querySelector('.scene')) {
       const box = el('scene scene-' + s[0], s[2]); box.setAttribute('role', 'img'); box.setAttribute('aria-label', s[1]);
-      head.after(box);
+      // sit with the part of the story it illustrates
+      const want = s[0] === 'catch' ? ['The problem'] : ['Design decisions', 'Four gaps to close'];
+      const sec = want.map(t => [...root.querySelectorAll('.cs-sec')].find(x => x.querySelector('h2, h3')?.textContent === t)).find(Boolean);
+      if (sec) sec.append(box); else head.after(box);
       if (still) box.classList.add('go');
-      else if (s[0] === 'catch') whenSeen(box, () => {
-        // loop: messy document, summary, repeat
+      else whenSeen(box, () => {
+        // loop: before, after, repeat
         const step = () => { if (box.isConnected) setTimeout(step, box.classList.toggle('go') ? 3200 : 2200); };
         setTimeout(step, 700);
       });
-      else whenSeen(box, () => setTimeout(() => box.classList.add('go'), 700));
     }
   }
   new MutationObserver(enhance).observe(root, { childList: true });
