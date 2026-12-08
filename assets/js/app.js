@@ -97,7 +97,7 @@ async function renderHome(my) {
     work: `<section class="section" id="work"><div class="wrap">
       <div class="sec-head"><h2>${esc(site.work?.title || 'Selected work')}</h2>${(lens.workIntro || site.work?.intro) ? `<p>${esc(lens.workIntro || site.work?.intro)}</p>` : ''}</div>
       <div class="work-grid" id="work-grid"></div></div></section>`,
-    strengths: `<section class="section wash" id="strengths"><div class="wrap pillars">
+    strengths: `<section class="section wash" id="strengths"><div class="wrap">
       ${pillars.map(p => `<div class="pillar"><h3>${esc(p.title)}</h3>${paras(p.text)}</div>`).join('')}
       </div></section>`,
     lab: `<section class="section" id="lab"><div class="wrap">
@@ -188,7 +188,7 @@ function renderAbout() {
   const a = site.about || {};
   app().innerHTML = `
   <div class="wrap about-hero reveal-hero">
-    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}${site.links?.email ? `<p><a href="mailto:${esc(site.links.email)}">${esc(site.links.email)}</a> <button type="button" class="copy" data-copy="${esc(site.links.email)}">Copy</button></p>` : ''}</div>
+    <div><h1>${esc(a.headline)}</h1>${paras(a.intro)}</div>
     ${a.photo && a.photoBack ? `<button type="button" class="portrait flip" aria-pressed="false" aria-label="Flip the photo"><span class="flip-in"><img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}"><img class="back-face" src="${esc(a.photoBack)}" alt="${esc(a.photoBackAlt || '')}"></span><span class="flip-hint" aria-hidden="true">&#8635; flip me</span></button>` : `<div class="portrait" role="img" aria-label="Portrait">${a.photo ? `<img src="${esc(a.photo)}" alt="Portrait of ${esc(site.name)}">` : esc((site.firstName || site.name || 'R')[0])}</div>`}
   </div>
   <section class="section"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div>
