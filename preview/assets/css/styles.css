@@ -429,3 +429,16 @@ blockquote cite{display:block;margin-top:12px;font:500 15px var(--body);color:va
 .fold p{max-width:70ch;margin:0;padding-bottom:24px;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.plus{transition:none}}
 .xp .fold:first-child{border-top:0}
+
+/* full-bleed bento with details as tiles */
+html{overflow-x:clip}
+.bento{width:100vw;margin-left:calc(50% - 50vw);gap:6px}
+.bento .bt{border-radius:0}
+.bt-metas{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0}
+.bt-m{grid-column:span 2;padding:20px 24px;background:var(--tint-blue)}
+.bt-m dt{font-size:13px;font-weight:700;opacity:.65}
+.bt-m dd{margin:4px 0 0;font-weight:500}
+.m-role{background:#2F5BEA;color:#fff}
+.m-audience{grid-column:span 3;background:var(--sun)}
+.m-team{grid-column:span 3;background:#F2F2F2}
+@media(max-width:760px){.bt-m{grid-column:span 6;padding:16px 20px}.m-company,.m-timeline{grid-column:span 3}.m-timeline{order:-1}.m-company{order:-2}}
