@@ -542,3 +542,7 @@ figure:has(img[src*="/ds-"]) .g-item img{width:100%;height:auto;aspect-ratio:aut
 
 /* design system overview stays small */
 figure:has(img[src*="/ds-"]){max-width:420px}
+
+/* demo video */
+.vid{margin:24px 0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fff}

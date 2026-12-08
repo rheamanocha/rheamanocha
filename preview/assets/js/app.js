@@ -215,7 +215,7 @@ const deck = (cards, label) => `<div class="deck" role="group" aria-roledescript
 // desktop: prototypes and detailed screens break out wide, and the contents list steps aside
 let wideWatch = null;
 function sizeWide() {
-  app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"]), figure:has(img[src*="word-full"])').forEach(f => {
+  app().querySelectorAll('.vid, .proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"]), figure:has(img[src*="word-full"])').forEach(f => {
     f.classList.add('wide-out');
     f.style.width = f.style.marginLeft = '';
     const title = f.querySelector('img[src*="identity-crop"]') && f.closest('section').querySelector('h2, h3');
@@ -297,6 +297,7 @@ async function renderCase(slug, my) {
     else if (s.type === 'button') b = `${s.body ? paras(s.body) : ''}<p><a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Open')} <span aria-hidden="true">&#8599;</span></a></p>`;
     else if (s.type === 'linkedin') b = `<figure class="li-embed"><iframe src="${esc(s.src)}" title="${esc(s.title || 'LinkedIn post')}" loading="lazy" allowfullscreen></iframe></figure>`;
     else if (s.type === 'embed') b = `<figure class="embed"><iframe src="${esc(s.src)}" title="${esc(s.title || s.heading || 'Embedded document')}" loading="lazy" allow="fullscreen"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}${s.link ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the full PDF</a>` : ''}</figcaption>` : ''}</figure>`;
+    else if (s.type === 'video') b = `<figure class="vid"><video src="${esc(s.src)}" poster="${esc(s.poster || '')}" controls muted playsinline preload="none" aria-label="${esc(s.title || 'Demo video')}"></video>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'prototype') b = `<figure class="proto"><iframe src="${esc(s.src)}" title="${esc(s.title)}" loading="lazy"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
     else if (s.type === 'table') b = `<table class="cs-table"><thead><tr>${s.columns.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((x, k) => `<td data-label="${esc(s.columns[k])}">${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     else if (s.type === 'studies') b = `<div class="studies">${s.items.map(x => `<div class="study"><div class="study-top"><b>${esc(x.value)}</b><span>${esc(x.study)}</span></div><div><h4>What I learned</h4><p>${md(x.learned)}</p></div><div class="study-impact"><h4>Impact</h4><p>${md(x.impact)}</p></div></div>`).join('')}</div>`;

@@ -136,9 +136,10 @@
       "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear.\n\nTwo challenges stood out: reconciling how the agent communicates with recipients, and keeping the creator informed without adding too much noise."
     },
     {
-      "type": "embed",
-      "title": "Agentic Gather prototype in Figma",
-      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=contain&content-scaling=fixed&starting-point-node-id=728%3A75555&page-id=3%3A8812&embed-host=share"
+      "type": "video",
+      "src": "assets/video/gather-agent-demo.mp4",
+      "poster": "assets/img/gather/demo-poster.jpg",
+      "title": "Agentic Gather prototype demo"
     },
     {
       "type": "gallery",
