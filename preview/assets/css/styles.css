@@ -442,3 +442,4 @@ html{overflow-x:clip}
 .m-audience{grid-column:span 3;background:var(--sun)}
 .m-team{grid-column:span 3;background:#F2F2F2}
 @media(max-width:760px){.bt-m{grid-column:span 6;padding:16px 20px}.m-company,.m-timeline{grid-column:span 3}.m-timeline{order:-1}.m-company{order:-2}}
+.m-audience,.m-team{order:1}
