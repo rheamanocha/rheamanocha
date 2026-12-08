@@ -138,6 +138,29 @@
       "level": 3
     },
     {
+      "type": "toggle",
+      "views": [
+        {
+          "label": "The system",
+          "image": "assets/img/gather/ds-overview.jpg",
+          "alt": "Overview of the Gather design system file",
+          "note": "Components, full conversations, message types, and explorations in one place."
+        },
+        {
+          "label": "Building blocks",
+          "image": "assets/img/gather/ds-pieces.jpg",
+          "alt": "Gather icons, headers, footers, and Teams sidebars",
+          "note": "Icons, headers, footers, and Teams sidebars."
+        },
+        {
+          "label": "Conversations",
+          "image": "assets/img/gather/ds-conversations.jpg",
+          "alt": "Teams conversation components",
+          "note": "Reusable Teams message groups for different scenarios."
+        }
+      ]
+    },
+    {
       "type": "text",
       "heading": "From first release to agent",
       "body": "Feedback on the first release showed where a scripted experience fell short: a generic bot identity lowered response rates, reminders were fixed, text boxes could lose work, and the difference from form tools was unclear."
@@ -145,7 +168,7 @@
     {
       "type": "embed",
       "title": "Agentic Gather prototype in Figma",
-      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=728%3A75555&show-proto-sidebar=1&page-id=3%3A8812&embed-host=share",
+      "src": "https://embed.figma.com/proto/c1eVoWk4ouKAJxOJSyltk8/Agents---Gather-Agent?node-id=728-75555&p=f&viewport=171%2C591%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=728%3A75555&show-proto-sidebar=1&page-id=3%3A8812&embed-host=share",
       "caption": "My vision prototype for the agentic version of Gather. Click through it."
     },
     {
@@ -206,29 +229,6 @@
           "Two request types: collect information and request action",
           "Covers gathering input and prompting people to act"
         ]
-      ]
-    },
-    {
-      "type": "timeline",
-      "heading": "Staging the value",
-      "level": 3,
-      "body": "Rather than waiting for the full agent, we planned to deliver value in increments, so people could benefit sooner while we kept learning.",
-      "stages": [
-        {
-          "label": "Release",
-          "title": "First release",
-          "text": "Guided scenarios in Copilot Actions, shipped to Targeted Release."
-        },
-        {
-          "label": "MVP",
-          "title": "Agent MVP",
-          "text": "A conversational, multi-turn agent, designed and specified as the basis for the proof of concept."
-        },
-        {
-          "label": "Reach",
-          "title": "Broader reach",
-          "text": "Support for groups and distribution lists, requested by preview customers and phased in."
-        }
       ]
     },
     {
