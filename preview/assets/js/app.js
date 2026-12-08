@@ -200,6 +200,13 @@ function renderAbout() {
     ${(a.outsideCards || []).length ? stickers(a.outsideCards) : `<div style="max-width:680px">${paras(a.outside)}</div>`}</div></section>`;
 }
 
+const ROW_ICONS = {
+  chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.3 2.5-5.5 5.500-5.500s5.500 2.200 5.500 5.500"/><circle cx="17" cy="9.500" r="2.4"/><path d="M16.500 14c2.600 0 4.200 1.900 4.200 4.500"/>',
+  survey: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.500 11h7M8.500 15h7"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>'
+};
+
 const deck = (cards, label) => `<div class="deck" role="group" aria-roledescription="carousel" aria-label="${esc(label || 'Cards')}">
   <div class="deck-cards">${cards.map((c, i) => `<div class="deck-card" data-pos="${Math.min(i, 3)}"${i ? ' inert' : ''}>${c}</div>`).join('')}</div>
   <div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous card">&larr;</button><span aria-live="polite">1 of ${cards.length}</span><button type="button" data-d="1" aria-label="Next card">&rarr;</button></div></div>`;
@@ -234,7 +241,8 @@ async function renderCase(slug, my) {
     const tag = s.level === 3 ? 'h3' : 'h2';
     const head = s.heading ? `<${tag}>${esc(s.heading)}</${tag}>` : '';
     let b;
-    if (s.stack && (s.type === 'table' || s.type === 'bullets')) b = deck(s.type === 'table'
+    if (s.type === 'iconrow') b = `<ul class="iconrow">${s.items.map(x => `<li><span class="ir-i" aria-hidden="true"><svg viewBox="0 0 24 24">${ROW_ICONS[x.icon] || ''}</svg></span><b>${esc(x.title)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>`;
+    else if (s.stack && (s.type === 'table' || s.type === 'bullets')) b = deck(s.type === 'table'
       ? s.rows.map(r => `<h4>${md(r[0])}</h4>${r.slice(1).map((x, k) => `<p><small>${esc(s.columns[k + 1])}</small>${md(x)}</p>`).join('')}`)
       : s.items.map(x => { const m = x.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/); return m ? `<h4>${md(m[1])}</h4><p>${md(m[2].charAt(0).toUpperCase() + m[2].slice(1))}</p>` : `<p>${md(x)}</p>`; }), s.heading);
     else if (s.type === 'bullets') b = `<ul>${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
