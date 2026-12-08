@@ -218,12 +218,15 @@ function sizeWide() {
   app().querySelectorAll('.proto, .embed:has(iframe[src*="figma"]), figure:has(img[src*="identity-"])').forEach(f => {
     f.classList.add('wide-out');
     f.style.width = f.style.marginLeft = '';
+    const title = f.querySelector('img[src*="identity-crop"]') && f.closest('section').querySelector('h2, h3');
+    if (title) title.style.marginLeft = '';
     if (window.innerWidth < 900) return;
     const vw = document.documentElement.clientWidth;
     const w = Math.max(f.offsetWidth, Math.min(vw - 64, 1360, (window.innerHeight - 210) * (f.querySelector('iframe[src*="catch-up"]') ? 1.5 : 1.75)));
     const left = f.getBoundingClientRect().left;
     f.style.width = `${w}px`;
     f.style.marginLeft = `${(vw - w) / 2 - left}px`;
+    if (title) title.style.marginLeft = f.style.marginLeft;
   });
 }
 function initWide() {
