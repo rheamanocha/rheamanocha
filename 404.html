@@ -11,7 +11,11 @@ svg{width:min(420px,100%);height:auto}
 h1{margin:24px 0 8px}p{margin:0 0 24px}
 .path{stroke-dasharray:2 12;animation:walk 1.2s linear infinite}
 @keyframes walk{to{stroke-dashoffset:-14}}
-@media(prefers-reduced-motion:reduce){.path{animation:none}}
+.fox{offset-path:path("M30 208C80 170 130 225 190 202S250 165 300 196S385 185 395 132");offset-rotate:0deg;animation:trot 7s linear infinite}
+.hop{animation:hop .45s ease-in-out infinite alternate}
+@keyframes trot{from{offset-distance:0%;opacity:0}8%,88%{opacity:1}to{offset-distance:100%;opacity:0}}
+@keyframes hop{to{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.path,.fox,.hop{animation:none}.fox{offset-distance:25%}}
 </style></head><body><main>
 <svg viewBox="0 0 420 220" aria-hidden="true">
 <circle cx="330" cy="52" r="26" fill="#FFD84D"/>
@@ -19,6 +23,12 @@ h1{margin:24px 0 8px}p{margin:0 0 24px}
 <path d="M107 87 130 60l22 28-14-6-9 9-10-8z" fill="#fff" stroke="#0E1B3D" stroke-width="5" stroke-linejoin="round"/>
 <path class="path" d="M30 208C80 170 130 225 190 202S250 165 300 196S385 185 395 132" fill="none" stroke="#2F54FF" stroke-width="5" stroke-linecap="round"/>
 <text x="396" y="122" font-size="30" font-weight="700" fill="#2F54FF" text-anchor="middle">?</text>
+<g class="fox"><g class="hop">
+<path d="M-14-12C-30-26-42-18-38-8-30-4-20-6-14-8z" fill="#F28C38"/><path d="M-38-8c-3-6 0-11 4-12l1 8z" fill="#fff"/>
+<ellipse cx="-4" cy="-11" rx="15" ry="9" fill="#F28C38"/>
+<path d="M-12-6v8M-5-4v7M3-4v7M9-6v8" stroke="#7A3E14" stroke-width="3" stroke-linecap="round"/>
+<path d="M4-22 7-36l7 9 7-9 3 14 8 7-12 5c-8 1-14-3-16-12z" fill="#F28C38"/><circle cx="18" cy="-21" r="1.8" fill="#0E1B3D"/><circle cx="31" cy="-15" r="2.4" fill="#0E1B3D"/>
+</g></g>
 </svg>
 <h1>You're off trail</h1>
 <p>This page doesn't exist, but the view's not bad.</p>
