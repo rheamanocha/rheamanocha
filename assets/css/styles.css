@@ -566,8 +566,9 @@ figure:has(img[src*="/ds-"]){max-width:420px}
 .m-cam[data-shape="star"] span::after{top:40px}
 
 /* Catch Up LinkedIn video: full bleed */
-.li-embed{width:100vw;margin-left:calc(50% - 50vw);container-type:inline-size}
-.li-embed iframe{max-width:none;width:100%;height:calc(56.25cqw + 265px);border:0;border-radius:0}
+.li-embed{width:calc(100vw - 96px);margin:32px 0 32px calc(50% - 50vw + 48px);container-type:inline-size}
+.li-embed iframe{max-width:none;width:100%;height:calc(56.25cqw + 265px);border:0;border-radius:14px;box-shadow:0 6px 18px rgba(11,27,63,.08)}
+@media(max-width:640px){.li-embed{width:calc(100vw - 32px);margin:24px 0 24px calc(50% - 50vw + 16px)}}
 figure:has(img[src*="before-capture"]) .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){figure:has(img[src*="before-capture"]) .gallery{grid-template-columns:1fr}}
 
