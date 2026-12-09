@@ -197,6 +197,13 @@
         "image": "assets/img/lab/national-parks.jpg"
       },
       {
+        "title": "Health guide chatbot",
+        "text": "Ask a question and get plain-language answers and the matching illustrated guide, drawn only from my women's health guidebook and the CDC and NIH sources it cites.",
+        "url": "https://fanciful-melomakarona-36a8dd.netlify.app",
+        "tag": "Built with Claude",
+        "image": "assets/img/lab/health-navigation.jpg"
+      },
+      {
         "title": "Fitness Wrapped",
         "text": "An animated year-in-review for training data, in the spirit of the music apps' recaps. Shown with sample data.",
         "url": "lab/fitness-wrapped/",
