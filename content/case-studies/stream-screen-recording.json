@@ -33,12 +33,22 @@
     {
       "type": "text",
       "heading": "Overview",
-      "body": "I led the redesign of screen recording in the camera that Microsoft Stream and partner apps share. The redesign made it possible to record a screen together with the presenter's camera feed, without building or installing a browser extension.\n\nIt also brought screen recording and backdrop into a single experience, and gave presenters control over the position and shape of their camera bubble. Early data showed a 9.9% increase in start-to-upload."
+      "body": "I led the redesign of screen recording in the camera that Microsoft Stream and partner apps share. The biggest problem was that presenters couldn’t see what they were capturing at all. There was no preview of the content, framing, or size, and no way to bring in their camera feed.\n\nThe redesign fixed this by showing a live preview of the capture together with the presenter’s camera feed, without building or installing a browser extension. It also brought screen recording and backdrop into a single experience, and gave presenters control over the position and shape of their camera bubble. Early data showed a 9.9% increase in start-to-upload."
+    },
+    {
+      "type": "compare",
+      "heading": "",
+      "before": "assets/img/stream/before-capture-recording.jpg",
+      "beforeAlt": "Before: recording showed only a laptop icon and a timer",
+      "after": "assets/img/stream/after-recording.jpg",
+      "afterAlt": "After: recording shows a live preview of the captured screen with a camera bubble and recording controls",
+      "start": 5,
+      "caption": "Drag to compare what presenters saw while recording, before and after."
     },
     {
       "type": "text",
       "heading": "Problem",
-      "body": "Screen recording was the primary use case, yet the flow presented significant usability issues, and screen recording and backdrop existed as separate experiences.\n\nStream shipped its first screen recorder in 2020. The recorder under redesign lived inside a shared camera, so its shortcomings carried into every app that used that camera.\n\nThe work also had to respect an intentional 15-minute recording limit, with longer recordings directed to Clipchamp."
+      "body": "Screen recording was the primary use case, yet the flow presented significant usability issues, and screen recording and backdrop existed as separate experiences.\n\nStream shipped its first screen recorder in 2020. The recorder under redesign lived inside a shared camera, so its shortcomings carried into every app that used that camera."
     },
     {
       "type": "gallery",
@@ -60,12 +70,11 @@
     },
     {
       "type": "bullets",
-      "heading": "Four gaps to close",
+      "heading": "Three gaps to close",
       "items": [
-        "**Getting started:** the camera should be able to open directly into screen recording.",
+        "**Getting started:** what is being captured by screen recording should be visible in the camera app.",
         "**Confidence before recording:** presenters should see their webcam preview before choosing a screen.",
-        "**Control over composition:** presenters should be able to preview and switch layouts, with a choice of camera shapes.",
-        "**Visual consistency:** screen recording views were grayscale and could not be themed."
+        "**Control over composition:** presenters should be able to preview and switch layouts, with a choice of camera shapes."
       ],
       "level": 3
     },
