@@ -41,6 +41,24 @@
       "body": "Screen recording was the primary use case, yet the flow presented significant usability issues, and screen recording and backdrop existed as separate experiences.\n\nStream shipped its first screen recorder in 2020. The recorder under redesign lived inside a shared camera, so its shortcomings carried into every app that used that camera.\n\nThe work also had to respect an intentional 15-minute recording limit, with longer recordings directed to Clipchamp."
     },
     {
+      "type": "gallery",
+      "heading": "",
+      "wide": false,
+      "body": "Before the redesign, screen recording gave no preview of what was being captured. Presenters couldn’t confirm the content, framing, or size, and had no way to bring in their camera feed.",
+      "items": [
+        {
+          "image": "assets/img/stream/before-capture-start.jpg",
+          "alt": "The original screen recording start screen, with only a laptop icon and a start button",
+          "caption": "Before: starting a capture with no preview"
+        },
+        {
+          "image": "assets/img/stream/before-capture-recording.jpg",
+          "alt": "The original in-progress recording screen, showing only a timer and stop and pause buttons",
+          "caption": "Before: while recording, only a timer"
+        }
+      ]
+    },
+    {
       "type": "bullets",
       "heading": "Four gaps to close",
       "items": [

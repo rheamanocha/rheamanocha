@@ -568,3 +568,5 @@ figure:has(img[src*="/ds-"]){max-width:420px}
 /* Catch Up LinkedIn video: full bleed */
 .li-embed{width:100vw;margin-left:calc(50% - 50vw);container-type:inline-size}
 .li-embed iframe{max-width:none;width:100%;height:calc(56.25cqw + 265px);border:0;border-radius:0}
+figure:has(img[src*="before-capture"]) .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){figure:has(img[src*="before-capture"]) .gallery{grid-template-columns:1fr}}
