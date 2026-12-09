@@ -42,8 +42,7 @@
       "beforeAlt": "Before: recording showed only a laptop icon and a timer",
       "after": "assets/img/stream/after-recording.jpg",
       "afterAlt": "After: recording shows a live preview of the captured screen with a camera bubble and recording controls",
-      "start": 5,
-      "caption": "Drag to compare what presenters saw while recording, before and after."
+      "start": 5
     },
     {
       "type": "text",
