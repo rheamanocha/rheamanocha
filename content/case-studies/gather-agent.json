@@ -35,6 +35,17 @@
     },
     {
       "type": "gallery",
+      "heading": "",
+      "wide": true,
+      "items": [
+        {
+          "image": "assets/img/gather/first-release.gif",
+          "alt": "Looping walkthrough of the Gather first release: pick Gather, fill in the blanks, preview the plan, start the action, and see the message each person gets in Teams"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
       "items": [
         {
           "image": "assets/img/gather/announce.jpg",
